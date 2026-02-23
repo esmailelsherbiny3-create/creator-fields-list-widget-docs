@@ -1,0 +1,3455 @@
+<!doctype html>
+<html lang="ar" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creator Fields List Widget – Technical Documentation</title>
+  <style>
+:root{
+  --bg:#0f1115;
+  --panel:#151821;
+  --card:#1b1f2a;
+  --border:#2a2f3b;
+  --text:#e6e6e6;
+  --muted:#b9b9b9;
+  --accent:#7dd3fc;
+  --accent2:#a7f3d0;
+  --danger:#fca5a5;
+  --ok:#86efac;
+  --codebg:#0b0e14;
+  --shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+  line-height:1.65;
+}
+
+a{ color:var(--accent); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(15,17,21,.92);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--border);
+}
+
+.header-inner{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  max-width:120000px;
+  margin:0 auto;
+}
+
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.brand h1{
+  font-size:16px;
+  margin:0;
+  font-weight:900;
+}
+.brand .sub{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.lang-switch{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.lang-switch button{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  padding:8px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:800;
+}
+.lang-switch button.active{
+  border-color:var(--accent);
+  box-shadow: 0 0 0 3px rgba(125,211,252,.15);
+}
+.lang-switch .pill{
+  border:1px dashed var(--border);
+  padding:6px 10px;
+  border-radius:999px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.container{
+  max-width:120000px;
+  margin:0 auto;
+  padding:18px 16px 40px;
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  gap:16px;
+}
+
+@media (max-width: 980px){
+  .container{
+    grid-template-columns: 1fr;
+  }
+  nav.toc{
+    position:relative;
+    top:auto;
+  }
+}
+
+nav.toc{
+  position:sticky;
+  top:74px;
+  align-self:start;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  box-shadow: var(--shadow);
+}
+
+.toc .search{
+  width:100%;
+  margin-bottom:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+}
+.toc ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.toc a{
+  display:block;
+  padding:8px 10px;
+  border-radius:12px;
+  border:1px solid transparent;
+  color:var(--text);
+  background:transparent;
+}
+.toc a:hover{
+  border-color:var(--border);
+  background:var(--card);
+  text-decoration:none;
+}
+.toc .small{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 16px;
+  box-shadow: var(--shadow);
+}
+
+h2{
+  margin:0 0 10px;
+  font-size:18px;
+  font-weight:950;
+}
+h3{
+  margin:18px 0 10px;
+  font-size:15px;
+  font-weight:900;
+}
+p{ margin:0 0 10px; }
+ul,ol{ margin:0 0 10px; padding-inline-start: 24px; }
+li{ margin:6px 0; }
+
+.kv{
+  display:grid;
+  grid-template-columns: 200px 1fr;
+  gap:10px;
+}
+@media (max-width: 720px){
+  .kv{ grid-template-columns: 1fr; }
+}
+.kv .k{
+  color:var(--muted);
+  font-weight:800;
+}
+.kv .v{
+  font-weight:700;
+}
+
+.badges{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:8px 0 0;
+}
+.badge{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+.badge.ok{ border-color: rgba(134,239,172,.35); }
+.badge.warn{ border-color: rgba(252,211,77,.35); }
+.badge.danger{ border-color: rgba(252,165,165,.35); }
+
+hr.sep{
+  border:0;
+  height:1px;
+  background:var(--border);
+  margin:14px 0;
+}
+
+pre{
+  background:var(--codebg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  overflow:auto;
+  margin:10px 0;
+}
+code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size:12px;
+  color: #eaeaea;
+}
+
+details{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 12px;
+  background:var(--card);
+  margin:10px 0;
+}
+details > summary{
+  cursor:pointer;
+  font-weight:900;
+}
+
+.callout{
+  border:1px solid var(--border);
+  background:linear-gradient(180deg, var(--card), rgba(0,0,0,0));
+  border-radius:14px;
+  padding:12px 12px;
+  margin:10px 0;
+}
+.callout .title{
+  font-weight:950;
+  margin-bottom:6px;
+}
+.callout.ok{ border-color: rgba(134,239,172,.35); }
+.callout.warn{ border-color: rgba(252,211,77,.35); }
+.callout.danger{ border-color: rgba(252,165,165,.35); }
+
+.footer{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+/* Language toggle (default Arabic) */
+html[data-lang="ar"] .lang-ar{ display:block; }
+html[data-lang="ar"] .lang-en{ display:none; }
+html[data-lang="en"] .lang-ar{ display:none; }
+html[data-lang="en"] .lang-en{ display:block; }
+
+/* Arabic direction helpers */
+html[data-lang="ar"] body{ direction: rtl; }
+html[data-lang="en"] body{ direction: ltr; }
+
+/* Language toggle override (preserve default element display) */
+.lang-ar, .lang-en{ display:none !important; }
+html[data-lang="ar"] .lang-ar{ display: revert !important; }
+html[data-lang="en"] .lang-en{ display: revert !important; }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Creator Fields List Widget • Zoho CRM + Zoho Creator</h1>
+      <div class="sub">
+        <span class="lang-ar">مستند تقني (قابل للرفع على GitHub / GitHub Pages)</span>
+        <span class="lang-en">Technical Documentation (GitHub / GitHub Pages ready)</span>
+        • 23 فبراير 2026 / 23 Feb 2026
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <span class="pill">
+        <span class="lang-ar">تبديل اللغة</span>
+        <span class="lang-en">Language</span>
+      </span>
+      <button type="button" data-set-lang="ar">العربية</button>
+      <button type="button" data-set-lang="en">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="toc">
+    <input id="tocSearch" class="search" type="text" placeholder="بحث / Search..." />
+    <ul>
+      <li><a href="#overview"><span class="lang-ar">1) الملخص العام</span><span class="lang-en">1) Executive Summary</span></a></li>
+      <li><a href="#problem"><span class="lang-ar">2) طلب العميل (Rachelle)</span><span class="lang-en">2) Client Request (Rachelle)</span></a></li>
+      <li><a href="#architecture"><span class="lang-ar">3) المعمارية وتدفق البيانات</span><span class="lang-en">3) Architecture & Data Flow</span></a></li>
+      <li><a href="#creator"><span class="lang-ar">4) Zoho Creator: CRM Schema Hub</span><span class="lang-en">4) Zoho Creator: CRM Schema Hub</span></a></li>
+      <li><a href="#crm"><span class="lang-ar">5) Zoho CRM: المتطلبات داخل الموديول</span><span class="lang-en">5) Zoho CRM: Module Requirements</span></a></li>
+      <li><a href="#backend"><span class="lang-ar">6) Back-End: Deluge Functions</span><span class="lang-en">6) Back-End: Deluge Functions</span></a></li>
+      <li><a href="#frontend"><span class="lang-ar">7) Front-End: Widget Code</span><span class="lang-en">7) Front-End: Widget Code</span></a></li>
+      <li><a href="#usage"><span class="lang-ar">8) طريقة الاستخدام للعميل</span><span class="lang-en">8) How the Client Uses It</span></a></li>
+      <li><a href="#filtering"><span class="lang-ar">9) البحث والفلترة داخل CRM</span><span class="lang-en">9) Search & Filtering in CRM</span></a></li>
+      <li><a href="#deployment"><span class="lang-ar">10) خطوات النشر (Deployment)</span><span class="lang-en">10) Deployment Checklist</span></a></li>
+      <li><a href="#agile"><span class="lang-ar">11) منهجية التنفيذ (Agile)</span><span class="lang-en">11) Delivery Method (Agile)</span></a></li>
+      <li><a href="#limitations"><span class="lang-ar">12) حدود معروفة وتطويرات مقترحة</span><span class="lang-en">12) Known Limitations & Improvements</span></a></li>
+      <li><a href="#references"><span class="lang-ar">13) المراجع الرسمية</span><span class="lang-en">13) Official References</span></a></li>
+      <li><a href="#appendix"><span class="lang-ar">14) الملاحق والملفات</span><span class="lang-en">14) Appendices & Files</span></a></li>
+    </ul>
+
+    <div class="small">
+      <div class="lang-ar">
+        افتح <b>index.html</b> محليًا، أو ارفع المجلد على GitHub Pages.
+      </div>
+      <div class="lang-en">
+        Open <b>index.html</b> locally, or publish it via GitHub Pages.
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="overview" class="card">
+      <h2><span class="lang-ar">1) الملخص العام</span><span class="lang-en">1) Executive Summary</span></h2>
+
+      <div class="lang-ar">
+        هذا المستند يشرح بالتفصيل حل <b>CreatorFieldsListWidget</b> الذي يعمل داخل <b>Zoho CRM</b> كـ <b>Related List Widget</b>.
+        الهدف هو إنشاء <b>Groups / Lists ديناميكية</b> (مثل قوائم الحسابات Accounts) بحيث:
+        <ul>
+          <li>كل Group له <b>حقوله الخاصة</b> (Dynamic Fields) يتم تعريفها من خلال Zoho Creator.</li>
+          <li>تطبيق الـGroup يتم حسب <b>شروط Conditions</b> تُقارن ببيانات الـRecord الحالي داخل CRM.</li>
+          <li>بعد الحفظ يتم تسجيل Log في Zoho Creator (Form: Groups_Added) وتحديث نفس الـCRM Record بحقول تساعد على <b>البحث والفلترة</b>.</li>
+        </ul>
+
+        <div class="badges">
+          <span class="badge ok">Zoho CRM Widget</span>
+          <span class="badge ok">Zoho Creator Config Hub</span>
+          <span class="badge ok">Deluge Functions</span>
+          <span class="badge warn">Bilingual (AR/EN)</span>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        This document explains the <b>CreatorFieldsListWidget</b> solution, embedded in <b>Zoho CRM</b> as a <b>Related List Widget</b>.
+        The goal is to create <b>dynamic Groups/Lists</b> (e.g., Accounts grouping) where:
+        <ul>
+          <li>Each Group has its own <b>custom fields</b> (dynamic form), defined from Zoho Creator.</li>
+          <li>Groups are shown/activated based on <b>Conditions</b> evaluated against the current CRM record.</li>
+          <li>On Save, we log to Zoho Creator (Groups_Added) and update the CRM record with helper fields for <b>searching & filtering</b>.</li>
+        </ul>
+
+        <div class="badges">
+          <span class="badge ok">Zoho CRM Widget</span>
+          <span class="badge ok">Zoho Creator Config Hub</span>
+          <span class="badge ok">Deluge Functions</span>
+          <span class="badge warn">Bilingual (AR/EN)</span>
+        </div>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="kv">
+        <div class="k"><span class="lang-ar">المخرجات النهائية</span><span class="lang-en">Deliverables</span></div>
+        <div class="v">
+          <div class="lang-ar">
+            <ul>
+              <li>Widget (Front-End): HTML/CSS/JS</li>
+              <li>Back-End Functions (Deluge) داخل CRM + استدعاءات Creator API</li>
+              <li>Creator App (CRM Schema Hub) لتكوين Groups/Fields/Conditions</li>
+              <li>دعم فلترة وبحث داخل CRM عن طريق Fields_Group_Search + Accounts_Lists</li>
+            </ul>
+          </div>
+          <div class="lang-en">
+            <ul>
+              <li>Widget (Front-End): HTML/CSS/JS</li>
+              <li>Back-End Functions (Deluge) in CRM + Creator API calls</li>
+              <li>Creator App (CRM Schema Hub) to configure Groups/Fields/Conditions</li>
+              <li>Search/Filter support in CRM via Fields_Group_Search + Accounts_Lists</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="card">
+      <h2><span class="lang-ar">2) طلب العميل (Rachelle)</span><span class="lang-en">2) Client Request (Rachelle)</span></h2>
+
+      <div class="callout">
+        <div class="title"><span class="lang-ar">نص الرسالة</span><span class="lang-en">Message</span></div>
+        <pre><code>the task is that I need to be able to group a list of records (in this task it will be accounts) but i need to apply the same logic to all other modules, whereas I need to group them in a List and this List will have it&#x27;s own fields</code></pre>
+      </div>
+
+      <div class="lang-ar">
+        الترجمة العملية للمتطلبات:
+        <ol>
+          <li>إمكانية اختيار/تحديد <b>List/Group</b> (مثل: VIP Accounts) داخل أي Module.</li>
+          <li>القائمة يكون لها <b>Fields خاصة بها</b> (مثلاً: Tier, Renewal Date, Notes...).</li>
+          <li>نفس المنطق يكون قابل للتعميم على Modules أخرى وليس Accounts فقط.</li>
+        </ol>
+      </div>
+
+      <div class="lang-en">
+        Practical interpretation:
+        <ol>
+          <li>Ability to choose/apply a <b>List/Group</b> (e.g., VIP Accounts) inside any module.</li>
+          <li>Each list has its own <b>custom fields</b> (e.g., Tier, Renewal Date, Notes...).</li>
+          <li>The same logic must be reusable across modules, not Accounts only.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="architecture" class="card">
+      <h2><span class="lang-ar">3) المعمارية وتدفق البيانات</span><span class="lang-en">3) Architecture & Data Flow</span></h2>
+
+      <div class="lang-ar">
+        <h3>الفكرة الأساسية</h3>
+        Zoho Creator يعمل كـ <b>Configuration Hub</b>:
+        <ul>
+          <li>تعريف Groups (اسم الجروب + الموديول).</li>
+          <li>تعريف Conditions لتحديد أي Groups تنطبق على Record معين.</li>
+          <li>تعريف Fields Details (نوع الحقل + الاسم + خيارات + mandatory + default).</li>
+        </ul>
+
+        Zoho CRM Widget:
+        <ul>
+          <li>يقرأ الـContext: <b>Entity (Module API Name)</b> و <b>EntityId (Record ID)</b>.</li>
+          <li>ينادي Function داخل CRM لجلب Config من Creator + جلب بيانات الـRecord.</li>
+          <li>يعمل تقييم للشروط (AND/OR) ويطلع الجروبات المطابقة.</li>
+          <li>يبني Dynamic Form، وبعد Save ينادي Function تحفظ وتحدث CRM + تسجل في Creator.</li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        <h3>Core idea</h3>
+        Zoho Creator acts as a <b>configuration hub</b>:
+        <ul>
+          <li>Define Groups (name + module).</li>
+          <li>Define Conditions to decide when a group applies to a given record.</li>
+          <li>Define Fields Details (type + name + options + mandatory + default).</li>
+        </ul>
+
+        Zoho CRM Widget:
+        <ul>
+          <li>Reads CRM context: <b>Entity (Module API Name)</b> & <b>EntityId (Record ID)</b>.</li>
+          <li>Calls a CRM function that fetches config from Creator + loads CRM record data.</li>
+          <li>Evaluates conditions (AND/OR) to find matched groups.</li>
+          <li>Builds a dynamic form; on Save it calls another function to persist and update CRM + log in Creator.</li>
+        </ul>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="lang-ar">
+        <h3>تدفق البيانات خطوة بخطوة</h3>
+        <ol>
+          <li><b>PageLoad</b> داخل الـWidget → الحصول على module_api_name و record_id.</li>
+          <li>استدعاء <code>fetchmodulecondtionszc</code>:
+            <ul>
+              <li>يجلب Groups/Conditions/Fields من Zoho Creator Reports.</li>
+              <li>يجلب بيانات الـRecord من CRM ويضعها في <code>DataToCompare</code>.</li>
+            </ul>
+          </li>
+          <li>الـWidget يعمل تقييم Conditions على <code>DataToCompare</code>.</li>
+          <li>يعرض قائمة الجروبات المطابقة أو يفتح الجروب الوحيد مباشرة.</li>
+          <li>على Save: استدعاء <code>savegroupsaddedzc</code> لتسجيل في Creator وتحديث Record داخل CRM.</li>
+          <li>استدعاء <code>getlastgroupsaddedzc</code> (اختياري) لجلب آخر Save للعرض/الـPrefill.</li>
+        </ol>
+      </div>
+
+      <div class="lang-en">
+        <h3>End-to-end flow</h3>
+        <ol>
+          <li><b>PageLoad</b> in widget → read module_api_name and record_id.</li>
+          <li>Call <code>fetchmodulecondtionszc</code>:
+            <ul>
+              <li>Fetch Groups/Conditions/Fields from Zoho Creator Reports.</li>
+              <li>Fetch the CRM record and attach it as <code>DataToCompare</code>.</li>
+            </ul>
+          </li>
+          <li>Widget evaluates Conditions against <code>DataToCompare</code>.</li>
+          <li>Show matched groups list (or open directly if only one).</li>
+          <li>On Save: call <code>savegroupsaddedzc</code> to log to Creator and update the CRM record.</li>
+          <li>Optionally call <code>getlastgroupsaddedzc</code> to retrieve the last saved values and prefill the form.</li>
+        </ol>
+      </div>
+
+      <div class="callout warn">
+        <div class="title"><span class="lang-ar">ملاحظة مهمة</span><span class="lang-en">Important note</span></div>
+        <div class="lang-ar">
+          الدوال في الكود تعتمد على Connections باسم <code>crm</code> و <code>creator</code>، وكذلك Owner/AppLink في Creator (<code>imraah</code> / <code>crm-schema-hub</code>).  
+          قبل النشر في بيئة عميل مختلفة يجب تعديل القيم لتطابق الـOrg/Owner/Connections.
+        </div>
+        <div class="lang-en">
+          The functions rely on connections named <code>crm</code> and <code>creator</code>, and on hard-coded Creator Owner/AppLink (<code>imraah</code> / <code>crm-schema-hub</code>).  
+          Before deploying to a different customer environment, update these values to match their org/owner/connections.
+        </div>
+      </div>
+    </section>
+
+    <section id="creator" class="card">
+      <h2><span class="lang-ar">4) Zoho Creator: CRM Schema Hub</span><span class="lang-en">4) Zoho Creator: CRM Schema Hub</span></h2>
+
+      <div class="lang-ar">
+        هذا الجزء يعتمد على ملف <code>CRM_Schema_Hub.ds</code> (مرفق في الملحق). التطبيق في Creator اسمه <b>CRM Schema Hub</b> وهدفه:
+        <ul>
+          <li>حفظ <b>CRM Modules</b> و <b>CRM Fields</b> (Metadata Cache) داخل Creator.</li>
+          <li>إدارة <b>Fields Groups</b> لكل Module.</li>
+          <li>إدارة <b>Conditions</b> و <b>Fields Details</b> لكل Group.</li>
+          <li>تسجيل كل Save داخل Form: <b>Groups_Added</b> مع منطق <b>LastAdded</b>.</li>
+        </ul>
+
+        <h3>الـForms الأساسية</h3>
+        <ul>
+          <li><b>CRM_Modules</b>: تخزين الموديولات (api_name / crm_id / labels / status / json).</li>
+          <li><b>CRM_Fields</b>: تخزين الحقول (module_name / api_name / crm_id / data_type / flags / json).</li>
+          <li><b>Fields_Groups</b>: تعريف الجروب (CRM_Module + group_name + subforms).</li>
+          <li><b>Fields_Details</b>: Subform داخل Fields_Groups لتعريف الحقول الديناميكية.</li>
+          <li><b>Conditions_Details</b>: Subform داخل Fields_Groups لتعريف شروط الظهور/التطبيق.</li>
+          <li><b>Groups_Added</b>: Log لحفظ بيانات الجروب على Record معين.</li>
+        </ul>
+
+        <h3>علاقات البيانات (مختصر)</h3>
+        <pre><code>CRM_Modules (1) ──&lt; CRM_Fields (many)
+
+CRM_Modules (1) ──&lt; Fields_Groups (many)
+Fields_Groups (1) ──&lt; Fields_Details (many)
+Fields_Groups (1) ──&lt; Conditions_Details (many)
+
+Fields_Groups (1) ──&lt; Groups_Added (many)  [per CRM record]</code></pre>
+
+        <h3>دوال الـSync في Creator</h3>
+        داخل ملف الـDS يوجد:
+        <ul>
+          <li><code>CRMModulesData()</code>: يسحب Modules من CRM settings/modules.</li>
+          <li><code>CRMFieldsData()</code>: يسحب Fields من CRM settings/fields لكل Module visible.</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="title">ملاحظة (Bug محتمل)</div>
+          في <code>CRMFieldsData()</code> داخل ملف الـCreator يوجد <code>break</code> بعد أول Module داخل loop؛
+          هذا يعني أنه غالبًا يجلب Fields لأول Module فقط. لو المطلوب Sync شامل لكل Modules، يلزم إزالة <code>break</code>.
+        </div>
+      </div>
+
+      <div class="lang-en">
+        This section is based on the attached <code>CRM_Schema_Hub.ds</code>. The Zoho Creator app is named <b>CRM Schema Hub</b> and its purpose is:
+        <ul>
+          <li>Cache <b>CRM Modules</b> & <b>CRM Fields</b> metadata in Creator.</li>
+          <li>Manage <b>Field Groups</b> per CRM module.</li>
+          <li>Manage <b>Conditions</b> and <b>Field Details</b> per group.</li>
+          <li>Log each Save in <b>Groups_Added</b> with a <b>LastAdded</b> mechanism.</li>
+        </ul>
+
+        <h3>Core forms</h3>
+        <ul>
+          <li><b>CRM_Modules</b>: stores modules (api_name / crm_id / labels / status / raw json).</li>
+          <li><b>CRM_Fields</b>: stores fields (module_name / api_name / crm_id / data_type / flags / raw json).</li>
+          <li><b>Fields_Groups</b>: defines groups (CRM_Module + group_name + subforms).</li>
+          <li><b>Fields_Details</b>: subform under Fields_Groups (dynamic field definitions).</li>
+          <li><b>Conditions_Details</b>: subform under Fields_Groups (matching conditions).</li>
+          <li><b>Groups_Added</b>: log records for group values saved against CRM records.</li>
+        </ul>
+
+        <h3>Data relationships (short)</h3>
+        <pre><code>CRM_Modules (1) ──&lt; CRM_Fields (many)
+
+CRM_Modules (1) ──&lt; Fields_Groups (many)
+Fields_Groups (1) ──&lt; Fields_Details (many)
+Fields_Groups (1) ──&lt; Conditions_Details (many)
+
+Fields_Groups (1) ──&lt; Groups_Added (many)  [per CRM record]</code></pre>
+
+        <h3>Creator Sync functions</h3>
+        In the DS file you have:
+        <ul>
+          <li><code>CRMModulesData()</code>: pulls modules from CRM settings/modules.</li>
+          <li><code>CRMFieldsData()</code>: pulls fields from CRM settings/fields for visible modules.</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="title">Potential bug</div>
+          The Creator function <code>CRMFieldsData()</code> contains a <code>break</code> after the first module in the loop,
+          meaning it likely fetches fields for only one module. Remove the <code>break</code> if full sync is required.
+        </div>
+      </div>
+    </section>
+
+    <section id="crm" class="card">
+      <h2><span class="lang-ar">5) Zoho CRM: المتطلبات داخل الموديول</span><span class="lang-en">5) Zoho CRM: Module Requirements</span></h2>
+
+      <div class="lang-ar">
+        لكي يعمل الحل داخل أي Module، لازم توفر 3 حقول (أسماء API في الكود الحالي):
+        <ol>
+          <li><b>Accounts_Lists</b> (Multi-Select Picklist): لحفظ اسم/أسماء الجروبات التي تم إضافتها للـRecord (يسهل Views/Reports).</li>
+          <li><b>Fields_Group_Search</b> (Multi-line Text): نص مُجمّع (Index) يتم تحديثه عند الحفظ لتسهيل البحث بـContains.</li>
+          <li><b>Fields_Groups_Details</b> (Subform): يحتفظ بكل Field Value كسطر:
+            <ul>
+              <li><b>Group_Name</b> (Picklist داخل subform)</li>
+              <li><b>Field_Name</b> (Picklist داخل subform)</li>
+              <li><b>Field_Value</b> (Text داخل subform)</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="callout warn">
+          <div class="title">ملاحظة للتعميم على Modules أخرى</div>
+          الكود الحالي يبحث عن الحقول بالـAPI Names أعلاه. للتعميم:
+          <ul>
+            <li>إما تنشئ نفس الحقول بنفس الـAPI Names على كل Module مستهدف.</li>
+            <li>أو تعدّل Function <code>savegroupsaddedzc</code> لتتعامل مع API names مختلفة حسب الموديول.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        To support this solution in any CRM module, you need 3 fields (API names used by current code):
+        <ol>
+          <li><b>Accounts_Lists</b> (Multi-Select Picklist): stores the group name(s) applied to the record for easy Views/Reports.</li>
+          <li><b>Fields_Group_Search</b> (Multi-line Text): a generated text index to allow simple contains-based search.</li>
+          <li><b>Fields_Groups_Details</b> (Subform): stores each field value as a row:
+            <ul>
+              <li><b>Group_Name</b> (Picklist in subform)</li>
+              <li><b>Field_Name</b> (Picklist in subform)</li>
+              <li><b>Field_Value</b> (Text in subform)</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="callout warn">
+          <div class="title">Generalizing to other modules</div>
+          The current code expects the exact API names above. To generalize:
+          <ul>
+            <li>Create the same fields with the same API names in each target module, OR</li>
+            <li>Update <code>savegroupsaddedzc</code> to map different API names per module.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="backend" class="card">
+      <h2><span class="lang-ar">6) Back-End: Deluge Functions</span><span class="lang-en">6) Back-End: Deluge Functions</span></h2>
+
+      <div class="lang-ar">
+        في هذا المشروع، الـWidget لا يتواصل مع Creator مباشرة، بل ينادي <b>CRM Functions</b> (Deluge) باستخدام JS SDK.
+        الدوال التالية هي أساس التكامل (مرفقة بالكامل في الملحق):
+        <ul>
+          <li><code>RestorePicklistValuesToUsed</code></li>
+          <li><code>FetchModuleCondtionsZc</code></li>
+          <li><code>savegroupsaddedzc</code></li>
+          <li><code>getlastgroupsaddedzc</code></li>
+        </ul>
+
+        <h3>6.1 RestorePicklistValuesToUsed</h3>
+        الهدف: بعض Picklist values داخل CRM تكون <b>unused</b> (غير مرتبطة بالـLayout).  
+        هذه الدالة تقوم بـ:
+        <ul>
+          <li>تجميع القيم المستخدمة + القيم المراد “استرجاعها” إلى used.</li>
+          <li>قراءة Layouts الخاصة بالموديول.</li>
+          <li>تحديث كل Layout يحتوي fieldId المطلوب بعمل PATCH للـsections/fields مع pick_list_values.</li>
+        </ul>
+
+        <h3>6.2 FetchModuleCondtionsZc</h3>
+        الهدف: بناء Payload واحد يرجع للـWidget:
+        <ul>
+          <li>كل Groups المرتبطة بالموديول</li>
+          <li>Conditions لكل Group</li>
+          <li>Fields لكل Group</li>
+          <li>DataToCompare: بيانات الـCRM record الحالي</li>
+          <li>zc_module_id: ID الخاص بالموديول في Creator</li>
+        </ul>
+
+        <h3>6.3 savegroupsaddedzc</h3>
+        الهدف: عند الحفظ من الـWidget:
+        <ol>
+          <li>إنشاء Log في Creator (Groups_Added).</li>
+          <li>تحديث picklist options:
+            <ul>
+              <li>Accounts_Lists: إضافة GroupName كـOption أو إرجاعه إلى used.</li>
+              <li>Subform Group_Name و Field_Name: إضافة options أو إرجاعها إلى used.</li>
+            </ul>
+          </li>
+          <li>تحديث الـRecord داخل CRM:
+            <ul>
+              <li>Fields_Group_Search: string searchable</li>
+              <li>Fields_Groups_Details: subform rows</li>
+              <li>Accounts_Lists: يحتوي group name</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>6.4 getlastgroupsaddedzc</h3>
+        الهدف: جلب آخر Save للجروب من Creator (LastAdded = true) لاستخدامه كـPrefill أو عرض “Last Saved”.
+      </div>
+
+      <div class="lang-en">
+        In this project, the widget does not call Creator directly; it calls <b>CRM Functions</b> (Deluge) using the JS SDK.
+        The main functions (full code in the appendix):
+        <ul>
+          <li><code>RestorePicklistValuesToUsed</code></li>
+          <li><code>FetchModuleCondtionsZc</code></li>
+          <li><code>savegroupsaddedzc</code></li>
+          <li><code>getlastgroupsaddedzc</code></li>
+        </ul>
+
+        <h3>6.1 RestorePicklistValuesToUsed</h3>
+        Goal: some picklist values are <b>unused</b> (not associated with layouts).  
+        This function:
+        <ul>
+          <li>Merges used values + values that must be restored as used.</li>
+          <li>Reads module layouts.</li>
+          <li>Patches each layout containing the target field by updating sections/fields pick_list_values.</li>
+        </ul>
+
+        <h3>6.2 FetchModuleCondtionsZc</h3>
+        Goal: return a single payload for the widget:
+        <ul>
+          <li>All groups for the module</li>
+          <li>All conditions per group</li>
+          <li>All fields per group</li>
+          <li>DataToCompare: current CRM record data</li>
+          <li>zc_module_id: module ID in Creator</li>
+        </ul>
+
+        <h3>6.3 savegroupsaddedzc</h3>
+        Goal: when saving from widget:
+        <ol>
+          <li>Create a log record in Creator (Groups_Added).</li>
+          <li>Update picklist options:
+            <ul>
+              <li>Accounts_Lists: add/restore group name option.</li>
+              <li>Subform Group_Name & Field_Name: add/restore options.</li>
+            </ul>
+          </li>
+          <li>Update CRM record:
+            <ul>
+              <li>Fields_Group_Search: searchable string index</li>
+              <li>Fields_Groups_Details: subform rows</li>
+              <li>Accounts_Lists: includes group name</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>6.4 getlastgroupsaddedzc</h3>
+        Goal: fetch last saved group values from Creator (LastAdded=true) for prefill / “Last Saved” view.
+      </div>
+
+      <details>
+        <summary><span class="lang-ar">عرض كود الدوال (Deluge) داخل الصفحة</span><span class="lang-en">Show Deluge code inline</span></summary>
+        <pre><code>string standalone.RestorePicklistValuesToUsed(String moduleName,String fieldId,String pickVals,String valuesToRestore)
+{
+wanted = Map();
+for each  v in valuesToRestore
+{
+	if(v != null &amp;&amp; v != &quot;&quot;)
+	{
+		nv = v.toString().replaceAll(&quot; &quot;,&quot;&quot;).toLowerCase();
+		wanted.put(nv,true);
+	}
+}
+if(wanted.size() == 0)
+{
+	return {&quot;restored&quot;:0,&quot;msg&quot;:&quot;No values provided&quot;};
+}
+// Build USED list (current used + the unused values we want to restore)
+UsedValuesList = List();
+restoreCount = 0;
+for each  opt in pickVals
+{
+	disp = if(opt.get(&quot;display_value&quot;) != null,opt.get(&quot;display_value&quot;).toString(),&quot;&quot;);
+	act = if(opt.get(&quot;actual_value&quot;) != null,opt.get(&quot;actual_value&quot;).toString(),&quot;&quot;);
+	dispN = disp.replaceAll(&quot; &quot;,&quot;&quot;).toLowerCase();
+	actN = act.replaceAll(&quot; &quot;,&quot;&quot;).toLowerCase();
+	isWanted = wanted.get(dispN) != null || wanted.get(actN) != null;
+	if(opt.get(&quot;type&quot;) == &quot;used&quot; || isWanted)
+	{
+		tmp = Map();
+		tmp.put(&quot;id&quot;,opt.get(&quot;id&quot;));
+		tmp.put(&quot;display_value&quot;,opt.get(&quot;display_value&quot;));
+		UsedValuesList.add(tmp);
+		if(opt.get(&quot;type&quot;) != &quot;used&quot; &amp;&amp; isWanted)
+		{
+			restoreCount = restoreCount + 1;
+		}
+	}
+}
+if(restoreCount == 0)
+{
+	return {&quot;restored&quot;:0,&quot;msg&quot;:&quot;Nothing to restore (already used or not found as unused)&quot;};
+}
+// Get layouts
+LayoutsResp = invokeurl
+[
+	url :&quot;https://www.zohoapis.com/crm/v8/settings/layouts?module=&quot; + moduleName
+	type :GET
+	connection:&quot;crm&quot;
+];
+Layouts = if(LayoutsResp != null &amp;&amp; LayoutsResp.get(&quot;layouts&quot;) != null,LayoutsResp.get(&quot;layouts&quot;),List());
+Headers = Map();
+Headers.put(&quot;Content-Type&quot;,&quot;application/json&quot;);
+updatedLayouts = 0;
+// Update each layout that contains this field
+for each  lay in Layouts
+{
+	layId = lay.get(&quot;id&quot;);
+	sections = lay.get(&quot;sections&quot;);
+	sectionId = null;
+	for each  sec in sections
+	{
+		secFields = sec.get(&quot;fields&quot;);
+		for each  f in secFields
+		{
+			if(f.get(&quot;id&quot;) == fieldId)
+			{
+				sectionId = sec.get(&quot;id&quot;);
+				break;
+			}
+		}
+		if(sectionId != null)
+		{
+			break;
+		}
+	}
+	if(sectionId != null)
+	{
+		fieldMp2 = Map();
+		fieldMp2.put(&quot;id&quot;,fieldId);
+		fieldMp2.put(&quot;pick_list_values&quot;,UsedValuesList);
+		fieldsArr2 = List();
+		fieldsArr2.add(fieldMp2);
+		secMp = Map();
+		secMp.put(&quot;id&quot;,sectionId);
+		secMp.put(&quot;fields&quot;,fieldsArr2);
+		secsArr = List();
+		secsArr.add(secMp);
+		layoutMp = Map();
+		layoutMp.put(&quot;id&quot;,layId);
+		layoutMp.put(&quot;sections&quot;,secsArr);
+		layoutsArr = List();
+		layoutsArr.add(layoutMp);
+		bodyMp = Map();
+		bodyMp.put(&quot;layouts&quot;,layoutsArr);
+		RestoreResp = invokeurl
+		[
+			url :&quot;https://www.zohoapis.com/crm/v8/settings/layouts/&quot; + layId + &quot;?module=&quot; + moduleName
+			type :PATCH
+			body:bodyMp.toString()
+			headers:Headers
+			connection:&quot;crm&quot;
+		];
+		info RestoreResp;
+		updatedLayouts = updatedLayouts + 1;
+	}
+}
+return {&quot;restored&quot;:restoreCount,&quot;updated_layouts&quot;:updatedLayouts};
+}
+----
+string standalone.FetchModuleCondtionsZc(String module_api_name,String record_id)
+{
+/* 	  */
+ModuleApiName = module_api_name;
+BasisUrl = &quot;https://www.zohoapis.com/creator/v2/data/imraah/crm-schema-hub/report/&quot;;
+PageCriteria = &quot;?from=1&amp;limit=200&quot;;
+ModuleDataMp = Map();
+/*  Get Fields Groups Recs*/
+FieldsGroupsReportApiName = &quot;All_Fields_Groups&quot;;
+FieldsGroupsCriteria = {&quot;CRM_Module.api_name&quot;:ModuleApiName};
+GroupNameFieldApiName = &quot;group_name&quot;;
+ZcFieldsGroupsRecs = invokeurl
+[
+	url :BasisUrl + FieldsGroupsReportApiName + PageCriteria
+	type :GET
+	parameters:FieldsGroupsCriteria
+	connection:&quot;creator&quot;
+];
+ZcModuleId = null;
+if(ZcFieldsGroupsRecs.get(&quot;code&quot;) == 3000 &amp;&amp; ZcFieldsGroupsRecs.get(&quot;data&quot;).size() &gt; 0)
+{
+	ZcFieldsGroupsRecs = ZcFieldsGroupsRecs.get(&quot;data&quot;);
+	for each  ZcFieldsGroupsRec in ZcFieldsGroupsRecs
+	{
+		SupModuleDataMp = Map();
+		SupModuleDataMp.put(GroupNameFieldApiName,ZcFieldsGroupsRec.get(GroupNameFieldApiName));
+		SupModuleDataMp.put(&quot;ID&quot;,ZcFieldsGroupsRec.get(&quot;ID&quot;));
+		ZcModuleId = ZcFieldsGroupsRec.get(&quot;CRM_Module&quot;).get(&quot;ID&quot;);
+		SupModuleDataMp.put(&quot;Conditions&quot;,List());
+		SupModuleDataMp.put(&quot;Fields&quot;,List());
+		ModuleDataMp.put(ZcFieldsGroupsRec.get(&quot;ID&quot;).toString(),SupModuleDataMp);
+	}
+}
+/*  Get Fields Conditions Recs*/
+ConditionsDetailsReportApiName = &quot;Conditions_Details_Report&quot;;
+ConditionsDetailsCriteria = {&quot;module_name.api_name&quot;:ModuleApiName};
+ZcFieldsConditionsRecs = invokeurl
+[
+	url :BasisUrl + ConditionsDetailsReportApiName + PageCriteria
+	type :GET
+	parameters:ConditionsDetailsCriteria
+	connection:&quot;creator&quot;
+];
+if(ZcFieldsConditionsRecs.get(&quot;code&quot;) == 3000 &amp;&amp; ZcFieldsConditionsRecs.get(&quot;data&quot;).size() &gt; 0)
+{
+	ZcFieldsConditionsRecs = ZcFieldsConditionsRecs.get(&quot;data&quot;);
+	GroupCriteriatMp = Map();
+	for each  ZcFieldsConditionsRec in ZcFieldsConditionsRecs
+	{
+		GroupCriteriatList = List();
+		if(GroupCriteriatMp.containsKey(ZcFieldsConditionsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString()))
+		{
+			GroupCriteriatList.addAll(GroupCriteriatMp.get(ZcFieldsConditionsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString()));
+			GroupCriteriatList.add(ZcFieldsConditionsRec);
+		}
+		else
+		{
+			GroupCriteriatList.add(ZcFieldsConditionsRec);
+		}
+		GroupCriteriatMp.put(ZcFieldsConditionsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString(),GroupCriteriatList);
+	}
+	GroupCriteriatMpKeys = GroupCriteriatMp.keys();
+	for each  GroupCriteriatMpKey in GroupCriteriatMpKeys
+	{
+		SubMp = Map();
+		SubMp.putAll(ModuleDataMp.get(GroupCriteriatMpKey.toString()));
+		SubMp.put(&quot;Conditions&quot;,GroupCriteriatMp.get(GroupCriteriatMpKey.toString()));
+		ModuleDataMp.put(GroupCriteriatMpKey.toString(),SubMp);
+	}
+}
+/*  Get Fields Details Recs*/
+FieldsDetailsReportApiName = &quot;All_Field_Details&quot;;
+FieldsDetailsCriteria = {&quot;module_name.api_name&quot;:ModuleApiName};
+ZcFieldsDetailsRecs = invokeurl
+[
+	url :BasisUrl + FieldsDetailsReportApiName + PageCriteria
+	type :GET
+	parameters:FieldsDetailsCriteria
+	connection:&quot;creator&quot;
+];
+if(ZcFieldsDetailsRecs.get(&quot;code&quot;) == 3000 &amp;&amp; ZcFieldsDetailsRecs.get(&quot;data&quot;).size() &gt; 0)
+{
+	ZcFieldsDetailsRecs = ZcFieldsDetailsRecs.get(&quot;data&quot;);
+	GroupDetailstMp = Map();
+	for each  ZcFieldsDetailsRec in ZcFieldsDetailsRecs
+	{
+		GroupDetailsList = List();
+		if(GroupDetailstMp.containsKey(ZcFieldsDetailsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString()))
+		{
+			GroupDetailsList.addAll(GroupDetailstMp.get(ZcFieldsDetailsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString()));
+			GroupDetailsList.add(ZcFieldsDetailsRec);
+		}
+		else
+		{
+			GroupDetailsList.add(ZcFieldsDetailsRec);
+		}
+		GroupDetailstMp.put(ZcFieldsDetailsRec.get(&quot;fields_group&quot;).get(&quot;ID&quot;).toString(),GroupDetailsList);
+	}
+	GroupDetailstMpKeys = GroupDetailstMp.keys();
+	for each  GroupDetailstMpKey in GroupDetailstMpKeys
+	{
+		SubMp = Map();
+		SubMp.putAll(ModuleDataMp.get(GroupDetailstMpKey.toString()));
+		SubMp.put(&quot;Fields&quot;,GroupDetailstMp.get(GroupDetailstMpKey.toString()));
+		ModuleDataMp.put(GroupDetailstMpKey.toString(),SubMp);
+	}
+	ModuleDataMp.remove(null);
+}
+RecJsonMp = zoho.crm.getRecordById(ModuleApiName,record_id);
+ModuleDataMp.put(&quot;DataToCompare&quot;,RecJsonMp);
+ModuleDataMp.put(&quot;zc_module_id&quot;,ZcModuleId);
+return ModuleDataMp;
+}
+
+----
+string standalone.savegroupsaddedzc(String crm_module_api_name,String crm_module_zc_id,String fields_group,String value,String crm_record_id)
+{
+// dataMp = if(crmAPIRequest.get(&quot;body&quot;) != null,crmAPIRequest.get(&quot;body&quot;),Map());
+/* 	Variables */
+GroupComma = &quot;■&quot;;
+FieldComma = &quot;•&quot;;
+NewLine = hexToText(&quot;0A&quot;);
+ValuesMp = if(value != null &amp;&amp; value != &quot;&quot;,value.toMap(),Map());
+GroupName = if(ValuesMp.get(&quot;group_name&quot;) != null &amp;&amp; ValuesMp.get(&quot;group_name&quot;) != &quot;&quot;,ValuesMp.get(&quot;group_name&quot;),&quot;&quot;);
+FieldsMp = if(ValuesMp.get(&quot;valuesByName&quot;) != null &amp;&amp; ValuesMp.get(&quot;valuesByName&quot;) != &quot;&quot;,ValuesMp.get(&quot;valuesByName&quot;).toMap(),Map());
+FieldsNames = FieldsMp.keys();
+OwnerName = &quot;imraah&quot;;
+AppLink = &quot;crm-schema-hub&quot;;
+FormLink = &quot;Groups_Added&quot;;
+/* 	Create Record In Zoho Creator  */
+DataMp = Map();
+DataMp.put(&quot;crm_module&quot;,crm_module_zc_id);
+DataMp.put(&quot;fields_group&quot;,fields_group);
+DataMp.put(&quot;value&quot;,value);
+DataMp.put(&quot;crm_record_id&quot;,crm_record_id);
+CreateRecInZc = zoho.creator.createRecord(OwnerName,AppLink,FormLink,DataMp,Map(),&quot;creator&quot;);
+/* Get Accounts_Lists Filed Id &amp; Fields_Groups_Details Module (Sub Form) Map   */
+ModuleFieldsSetting = invokeurl
+[
+	url :&quot;https://www.zohoapis.com/crm/v8/settings/fields?module=&quot; + crm_module_api_name
+	type :GET
+	connection:&quot;crm&quot;
+];
+ModuleFieldsSetting = if(ModuleFieldsSetting != null &amp;&amp; ModuleFieldsSetting.get(&quot;fields&quot;) != null,ModuleFieldsSetting.get(&quot;fields&quot;),Map());
+SubformField = null;
+AccountsListsMp = null;
+for each  ModuleFieldSetting in ModuleFieldsSetting
+{
+	if(ModuleFieldSetting.get(&quot;api_name&quot;) == &quot;Fields_Groups_Details&quot;)
+	{
+		SubformField = ModuleFieldSetting;
+	}
+	else if(ModuleFieldSetting.get(&quot;api_name&quot;) == &quot;Accounts_Lists&quot;)
+	{
+		AccountsListsMp = ModuleFieldSetting;
+	}
+}
+/* Get Accounts_Lists Filed Options  &amp; Create New Option To It If Not Founded &amp; Show It If It Hidden  */
+if(AccountsListsMp != null &amp;&amp; AccountsListsMp.get(&quot;id&quot;) != null)
+{
+	LastOptions = invokeurl
+	[
+		url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + AccountsListsMp.get(&quot;id&quot;) + &quot;/pick_list_values?module=&quot; + crm_module_api_name
+		type :GET
+		connection:&quot;crm&quot;
+	];
+	LastOptions = if(LastOptions != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;) != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;).size() &gt; 0,LastOptions.get(&quot;pick_list_values&quot;),List());
+	FoundedGroupName = false;
+	UsedGroupName = false;
+	TargetPickId = null;
+	for each  LastOption in LastOptions
+	{
+		if(LastOption.get(&quot;display_value&quot;).replaceAll(&quot; &quot;,&quot;&quot;) == GroupName.replaceAll(&quot; &quot;,&quot;&quot;))
+		{
+			TargetPickId = LastOption.get(&quot;id&quot;);
+			FoundedGroupName = true;
+			if(LastOption.get(&quot;type&quot;) == &quot;used&quot;)
+			{
+				UsedGroupName = true;
+			}
+			break;
+		}
+	}
+	if(FoundedGroupName &amp;&amp; !UsedGroupName)
+	{
+		toRestore = List();
+		toRestore.add(GroupName);
+		UpdData = standalone.RestorePicklistValuesToUsed(crm_module_api_name,AccountsListsMp.get(&quot;id&quot;),LastOptions,toRestore);
+	}
+	else if(!FoundedGroupName)
+	{
+		ValuesList = List();
+		ValuesMp = Map();
+		ValuesMp.put(&quot;display_value&quot;,GroupName);
+		ValuesMp.put(&quot;actual_value&quot;,GroupName);
+		ValuesList.add(ValuesMp);
+		FieldMp = Map();
+		FieldMp.put(&quot;id&quot;,AccountsListsMp.get(&quot;id&quot;));
+		FieldMp.put(&quot;pick_list_values&quot;,ValuesList);
+		FieldsArr = List();
+		FieldsArr.add(FieldMp);
+		PayLoad = Map();
+		PayLoad.put(&quot;fields&quot;,FieldsArr);
+		PayLoad = PayLoad.toString();
+		Headers = Map();
+		Headers.put(&quot;Content-Type&quot;,&quot;application/json&quot;);
+		AddOptions = invokeurl
+		[
+			url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + AccountsListsMp.get(&quot;id&quot;) + &quot;?module=&quot; + crm_module_api_name
+			type :PATCH
+			body:PayLoad
+			headers:Headers
+			connection:&quot;crm&quot;
+		];
+		info AddOptions;
+	}
+}
+if(SubformField != null &amp;&amp; SubformField.get(&quot;associated_module&quot;) != null)
+{
+	SubFormFieldsDetails = invokeurl
+	[
+		url :&quot;https://www.zohoapis.com/crm/v8/settings/fields?module=&quot; + SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;)
+		type :GET
+		connection:&quot;crm&quot;
+	];
+	SubFormFieldsDetails = if(SubFormFieldsDetails != null &amp;&amp; SubFormFieldsDetails.get(&quot;fields&quot;) != null,SubFormFieldsDetails.get(&quot;fields&quot;),Map());
+	FiledNameId = null;
+	GroupNameId = null;
+	for each  SubFormFieldDetails in SubFormFieldsDetails
+	{
+		if(SubFormFieldDetails.get(&quot;api_name&quot;) == &quot;Group_Name&quot;)
+		{
+			GroupNameId = SubFormFieldDetails.get(&quot;id&quot;);
+		}
+		else if(SubFormFieldDetails.get(&quot;api_name&quot;) == &quot;Field_Name&quot;)
+		{
+			FiledNameId = SubFormFieldDetails.get(&quot;id&quot;);
+		}
+	}
+	if(GroupNameId != null)
+	{
+		LastOptions = invokeurl
+		[
+			url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + GroupNameId + &quot;/pick_list_values?module=&quot; + SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;)
+			type :GET
+			connection:&quot;crm&quot;
+		];
+		LastOptions = if(LastOptions != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;) != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;).size() &gt; 0,LastOptions.get(&quot;pick_list_values&quot;),List());
+		FoundedOptions = List();
+		FoundedGroupName = false;
+		UsedGroupName = false;
+		TargetPickId = null;
+		for each  LastOption in LastOptions
+		{
+			if(LastOption.get(&quot;display_value&quot;).replaceAll(&quot; &quot;,&quot;&quot;) == GroupName.replaceAll(&quot; &quot;,&quot;&quot;))
+			{
+				TargetPickId = LastOption.get(&quot;id&quot;);
+				FoundedGroupName = true;
+				if(LastOption.get(&quot;type&quot;) == &quot;used&quot;)
+				{
+					UsedGroupName = true;
+				}
+				break;
+			}
+		}
+		if(FoundedGroupName &amp;&amp; !UsedGroupName)
+		{
+			toRestore = List();
+			toRestore.add(GroupName);
+			UpdData = standalone.RestorePicklistValuesToUsed(SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;),GroupNameId,LastOptions,toRestore);
+		}
+		else if(!FoundedGroupName)
+		{
+			ValuesList = List();
+			ValuesMp = Map();
+			ValuesMp.put(&quot;display_value&quot;,GroupName);
+			ValuesMp.put(&quot;actual_value&quot;,GroupName);
+			ValuesList.add(ValuesMp);
+			FieldMp = Map();
+			FieldMp.put(&quot;id&quot;,GroupNameId);
+			FieldMp.put(&quot;pick_list_values&quot;,ValuesList);
+			FieldsArr = List();
+			FieldsArr.add(FieldMp);
+			PayLoad = Map();
+			PayLoad.put(&quot;fields&quot;,FieldsArr);
+			PayLoad = PayLoad.toString();
+			Headers = Map();
+			Headers.put(&quot;Content-Type&quot;,&quot;application/json&quot;);
+			AddOptions = invokeurl
+			[
+				url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + GroupNameId + &quot;?module=&quot; + SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;)
+				type :PATCH
+				body:PayLoad
+				headers:Headers
+				connection:&quot;crm&quot;
+			];
+			info AddOptions;
+		}
+	}
+	if(FiledNameId != null)
+	{
+		LastOptions = invokeurl
+		[
+			url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + FiledNameId + &quot;/pick_list_values?module=&quot; + SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;)
+			type :GET
+			connection:&quot;crm&quot;
+		];
+		LastOptions = if(LastOptions != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;) != null &amp;&amp; LastOptions.get(&quot;pick_list_values&quot;).size() &gt; 0,LastOptions.get(&quot;pick_list_values&quot;),List());
+		FoundedOptions = List();
+		toRestore = List();
+		for each  LastOption in LastOptions
+		{
+			val = LastOption.get(&quot;display_value&quot;);
+			FoundedOptions.add(val);
+			if(FieldsNames.contains(val) &amp;&amp; LastOption.get(&quot;type&quot;) != &quot;used&quot;)
+			{
+				toRestore.add(val);
+			}
+		}
+		if(toRestore.size() &gt; 0)
+		{
+			UpdValues = standalone.RestorePicklistValuesToUsed(SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;),FiledNameId,LastOptions,toRestore);
+		}
+		NotFoundedOptions = List();
+		for each  FieldName in FieldsNames
+		{
+			NotFoundedOptions.add(FieldName);
+		}
+		NotFoundedOptions.removeAll(FoundedOptions);
+		if(NotFoundedOptions.size() &gt; 0)
+		{
+			ValuesList = List();
+			for each  NotFoundedOption in NotFoundedOptions
+			{
+				ValuesMp = Map();
+				ValuesMp.put(&quot;display_value&quot;,NotFoundedOption);
+				ValuesMp.put(&quot;actual_value&quot;,NotFoundedOption);
+				ValuesList.add(ValuesMp);
+			}
+			FieldMp = Map();
+			FieldMp.put(&quot;id&quot;,FiledNameId);
+			FieldMp.put(&quot;pick_list_values&quot;,ValuesList);
+			FieldsArr = List();
+			FieldsArr.add(FieldMp);
+			PayLoad = Map();
+			PayLoad.put(&quot;fields&quot;,FieldsArr);
+			PayLoad = PayLoad.toString();
+			Headers = Map();
+			Headers.put(&quot;Content-Type&quot;,&quot;application/json&quot;);
+			AddOptions = invokeurl
+			[
+				url :&quot;https://www.zohoapis.com/crm/v8/settings/fields/&quot; + FiledNameId + &quot;?module=&quot; + SubformField.get(&quot;associated_module&quot;).get(&quot;module&quot;)
+				type :PATCH
+				body:PayLoad
+				headers:Headers
+				connection:&quot;crm&quot;
+			];
+			info AddOptions;
+		}
+	}
+}
+/*  */
+GetCRmRec = if(crm_record_id != null &amp;&amp; crm_record_id != &quot;&quot;,zoho.crm.getRecordById(crm_module_api_name,crm_record_id),Map());
+LastFieldsDetails = if(GetCRmRec.get(&quot;Fields_Groups_Details&quot;) != null &amp;&amp; GetCRmRec.get(&quot;Fields_Groups_Details&quot;) != &quot;&quot;,GetCRmRec.get(&quot;Fields_Groups_Details&quot;),List());
+FieldsDetailsList = List();
+for each  LastFieldDetails in LastFieldsDetails
+{
+	if(LastFieldDetails.get(&quot;Group_Name&quot;).replaceAll(&quot; &quot;,&quot;&quot;).replaceAll(NewLine,&quot;&quot;) != GroupName.replaceAll(&quot; &quot;,&quot;&quot;).replaceAll(NewLine,&quot;&quot;))
+	{
+		info LastFieldDetails.get(&quot;Group_Name&quot;);
+		info GroupName;
+		FieldsDetailsList.add(LastFieldDetails);
+	}
+}
+/*  */
+LastValues = if(GetCRmRec.get(&quot;Fields_Group_Search&quot;) != null &amp;&amp; GetCRmRec.get(&quot;Fields_Group_Search&quot;) != &quot;&quot;,GetCRmRec.get(&quot;Fields_Group_Search&quot;),&quot;&quot;);
+BreakBetwwenGroups = NewLine;
+LastValuesList = if(LastValues.toList(GroupComma) != null,LastValues.toList(GroupComma),List());
+ValueString = &quot;&quot;;
+for each  LastValue in LastValuesList
+{
+	LastValuesNow = LastValue.replaceAll(&quot; &quot;,&quot;&quot;).replaceAll(GroupComma,&quot;&quot;).replaceAll(NewLine,&quot;&quot;).replaceAll(BreakBetwwenGroups,&quot;&quot;);
+	GroupNameNow = GroupName.replaceAll(&quot; &quot;,&quot;&quot;).replaceAll(GroupComma,&quot;&quot;).replaceAll(NewLine,&quot;&quot;).replaceAll(BreakBetwwenGroups,&quot;&quot;);
+	GroupNameInLastValue = LastValuesNow.toList(FieldComma).get(0);
+	if(GroupNameInLastValue != GroupNameNow &amp;&amp; LastValuesNow != &quot;&quot;)
+	{
+		ValueString = ValueString + GroupComma + LastValue + BreakBetwwenGroups;
+	}
+}
+/*  */
+ValueString = if(ValueString != &quot;&quot; &amp;&amp; ValueString != BreakBetwwenGroups &amp;&amp; ValueString != GroupComma &amp;&amp; ValueString != NewLine,ValueString + GroupComma + GroupName + NewLine,GroupComma + GroupName + NewLine);
+for each  FieldName in FieldsNames
+{
+	ValueString = ValueString + FieldComma + FieldName + &quot; = &quot; + FieldsMp.get(FieldName) + NewLine;
+	FieldsDetailsMp = Map();
+	FieldsDetailsMp.put(&quot;Group_Name&quot;,GroupName);
+	FieldsDetailsMp.put(&quot;Field_Name&quot;,FieldName);
+	FieldsDetailsMp.put(&quot;Field_Value&quot;,FieldsMp.get(FieldName).toString());
+	FieldsDetailsList.add(FieldsDetailsMp);
+}
+UpdateRec = zoho.crm.updateRecord(crm_module_api_name,crm_record_id,{&quot;Fields_Group_Search&quot;:ValueString,&quot;Fields_Groups_Details&quot;:FieldsDetailsList,&quot;Accounts_Lists&quot;:GroupName.toList()});
+return CreateRecInZc.toString();
+}
+
+----
+string standalone.getlastgroupsaddedzc(String crm_record_id,String group_id)
+{
+// 	crm_record_id = &quot;test&quot; ;
+// 	group_id = &quot;4878261000000030111&quot; ;
+ResultMp = Map();
+BasisUrl = &quot;https://www.zohoapis.com/creator/v2/data/imraah/crm-schema-hub/report/&quot;;
+PageCriteria = &quot;?from=1&amp;limit=200&quot;;
+ModuleDataMp = Map();
+/*  Get Fields Groups Recs*/
+FieldsAddedReportApiName = &quot;Groups_Added_Report&quot;;
+FieldsAddedCriteria = {&quot;crm_record_id&quot;:crm_record_id,&quot;fields_group.ID&quot;:group_id,&quot;LastAdded&quot;:true};
+ZcFieldsAddedRec = invokeurl
+[
+	url :BasisUrl + FieldsAddedReportApiName + PageCriteria
+	type :GET
+	parameters:FieldsAddedCriteria
+	connection:&quot;creator&quot;
+];
+if(ZcFieldsAddedRec.get(&quot;code&quot;) == 3000 &amp;&amp; ZcFieldsAddedRec.get(&quot;data&quot;).size() &gt; 0)
+{
+	ZcFieldsAddedRec = ZcFieldsAddedRec.get(&quot;data&quot;);
+	ResultMp.putAll(ZcFieldsAddedRec.get(0));
+}
+return ResultMp;
+}
+</code></pre>
+      </details>
+    </section>
+
+    <section id="frontend" class="card">
+      <h2><span class="lang-ar">7) Front-End: Widget Code</span><span class="lang-en">7) Front-End: Widget Code</span></h2>
+
+      <div class="lang-ar">
+        الـWidget الموجود في الملف <code>CreateFieldsListWidget.zip</code> يتكون من:
+        <ul>
+          <li><code>widget.html</code>: تحميل ZohoEmbeddedAppSDK + تضمين CSS/JS.</li>
+          <li><code>widget_style.css</code>: تصميم داكن + grid layout + controls للمختارات.</li>
+          <li><code>widget_logic.js</code>: المنطق الأساسي: PageLoad → Fetch → Match groups → Render form → Save.</li>
+        </ul>
+
+        <h3>7.1 ربط الـWidget بالـFunctions</h3>
+        داخل <code>widget_logic.js</code> توجد ثوابت:
+        <pre><code>const FUNC_FETCH = &quot;fetchmodulecondtionszc&quot;;
+const FUNC_SAVE  = &quot;savegroupsaddedzc&quot;;
+const FUNC_LAST  = &quot;getlastgroupsaddedzc&quot;;</code></pre>
+
+        <div class="callout warn">
+          <div class="title">مهم</div>
+          أسماء الـFunctions هنا يجب أن تطابق <b>API Name</b> الخاص بدوال CRM Functions في الـOrg.
+        </div>
+
+        <h3>7.2 تقييم الشروط (Conditions)</h3>
+        الكود يدعم:
+        <ul>
+          <li>Equal / Not Equal</li>
+          <li>Contains / Not Contains</li>
+          <li>Starts With / Ends With</li>
+          <li>Is Empty / Is Not Empty</li>
+          <li>Before / After (Date/Datetime)</li>
+          <li>AND / OR عن طريق الحقل <code>criteria</code></li>
+        </ul>
+
+        <h3>7.3 بناء الفورم ديناميكيًا</h3>
+        يعتمد على <code>group.Fields</code> القادمة من Creator (Fields_Details).
+        أنواع الحقول المدعومة داخل الـWidget:
+        <pre><code>Text, Multi Line, Email, Phone, URL, Number, Date, Time, Date Time,
+Checkbox, Radio, Drop Down, Multi Select</code></pre>
+
+        <h3>7.4 الحفظ (Save)</h3>
+        عند الضغط على Save:
+        <ul>
+          <li>يجمع القيم في <code>valuesById</code> و <code>valuesByName</code>.</li>
+          <li>يتأكد من الحقول Mandatory.</li>
+          <li>يبني JSON واحد <code>value_json</code> يحتوي group_id + group_name + القيم.</li>
+          <li>ينادي <code>savegroupsaddedzc</code> لحفظ وتحديث الـCRM.</li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        The widget inside <code>CreateFieldsListWidget.zip</code> includes:
+        <ul>
+          <li><code>widget.html</code>: loads ZohoEmbeddedAppSDK and includes CSS/JS.</li>
+          <li><code>widget_style.css</code>: dark UI + grid layout + custom select controls.</li>
+          <li><code>widget_logic.js</code>: main logic: PageLoad → Fetch → Match groups → Render form → Save.</li>
+        </ul>
+
+        <h3>7.1 Binding widget to CRM functions</h3>
+        In <code>widget_logic.js</code>:
+        <pre><code>const FUNC_FETCH = &quot;fetchmodulecondtionszc&quot;;
+const FUNC_SAVE  = &quot;savegroupsaddedzc&quot;;
+const FUNC_LAST  = &quot;getlastgroupsaddedzc&quot;;</code></pre>
+
+        <div class="callout warn">
+          <div class="title">Important</div>
+          These names must match the <b>API Name</b> of the CRM custom functions in the target org.
+        </div>
+
+        <h3>7.2 Conditions evaluation</h3>
+        Supported operators:
+        <ul>
+          <li>Equal / Not Equal</li>
+          <li>Contains / Not Contains</li>
+          <li>Starts With / Ends With</li>
+          <li>Is Empty / Is Not Empty</li>
+          <li>Before / After (Date/Datetime)</li>
+          <li>AND / OR via <code>criteria</code></li>
+        </ul>
+
+        <h3>7.3 Dynamic form rendering</h3>
+        Based on Creator <code>group.Fields</code> (Fields_Details).
+        Field types supported:
+        <pre><code>Text, Multi Line, Email, Phone, URL, Number, Date, Time, Date Time,
+Checkbox, Radio, Drop Down, Multi Select</code></pre>
+
+        <h3>7.4 Save flow</h3>
+        On Save:
+        <ul>
+          <li>Collect values into <code>valuesById</code> and <code>valuesByName</code>.</li>
+          <li>Validate mandatory fields.</li>
+          <li>Build a single payload <code>value_json</code> (group_id + group_name + values).</li>
+          <li>Call <code>savegroupsaddedzc</code> to persist and update CRM.</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary><span class="lang-ar">عرض كود الـWidget داخل الصفحة</span><span class="lang-en">Show widget code inline</span></summary>
+
+        <h3><code>widget.html</code></h3>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;widget_style.css&quot; /&gt;
+    &lt;script src=&quot;https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js&quot;&gt;&lt;/script&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;div id=&quot;app&quot;&gt;
+      &lt;div class=&quot;topbar&quot;&gt;
+        &lt;div class=&quot;title&quot;&gt;Groups Widget&lt;/div&gt;
+        &lt;div class=&quot;subtitle&quot; id=&quot;ctx&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;content&quot; class=&quot;content&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+
+  &lt;script src=&quot;widget_logic.js&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3><code>widget_style.css</code></h3>
+        <pre><code>:root{
+  --bg:#111213;
+  --card:#1e1f22;
+  --card2:#1e1f22;
+  --border:#2a2b2e;      /* قريب جدًا */
+  --title:#ffffff;       /* العناوين */
+  --value:#5F5459;       /* قيم العناوين */
+  --text:#ffffff;        /* نص عام */
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; }
+body{
+  background:var(--card);
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#app{ height:100%; display:flex; flex-direction:column; width:100%; }
+
+.topbar{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+   background:var(--card);
+}
+.title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--title);
+}
+.subtitle{
+  margin-top:4px;
+  font-size:12px;
+  color:var(--value);
+}
+
+.content{
+  padding:16px;
+  overflow:auto;
+  height:100%;
+  width:100%;
+}
+
+.card{
+  width:100%;
+  max-width:none;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.spacer{ height:10px; }
+
+.hr{ height:1px; background:var(--border); margin:12px 0; }
+
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  font-size:12px;
+  color:var(--value);
+}
+
+.msg{
+  padding:12px 0;
+  color:var(--value);
+  line-height:1.5;
+}
+
+/* العنوان والقيمة في الهيدر */
+.form-title{
+  font-size:16px;
+  font-weight:800;
+  color:var(--title);
+}
+.form-value{
+  font-size:14px;
+  font-weight:600;
+  color:var(--value);
+}
+
+/* الحقول */
+.field{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card2);
+}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  color:var(--title);
+  margin-bottom:6px;
+}
+.field .req{ color:var(--title); margin-inline-start:6px; }
+
+/* inputs */
+input, select, textarea{
+  width:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 10px;
+  outline:none;
+}
+textarea{ min-height:90px; resize:vertical; }
+
+.help{
+  font-size:11px;
+  color:var(--value);
+  margin-top:6px;
+}
+
+/* أزرار */
+.btn{
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--title);
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn:hover{ filter:brightness(1.06); }
+.btn.primary{
+  background:var(--card);
+  border-color:var(--border);
+}
+
+/* toast */
+.toast{ margin-top:10px; font-size:12px; color:var(--value); }
+
+/* kv debug */
+.kv{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, monospace;
+  font-size:12px;
+  color:var(--text);
+  white-space:pre-wrap;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+}
+
+/* Grid */
+.field-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:10px;
+}
+@media (max-width: 720px){
+  .field-grid{ grid-template-columns:1fr; }
+}
+
+/* custom selects (لو لسه بتستخدمها) */
+.zctrl{ position:relative; }
+.zdisplay{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; width:100%;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  user-select:none;
+}
+.zdisplay .zplaceholder{ color:var(--value); }
+.zdisplay .ztext{ color:var(--title); }
+.zclear{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--value);
+  border-radius:10px;
+  padding:4px 8px;
+  cursor:pointer;
+}
+.zpanel{
+  position:absolute; z-index:9999;
+  top:calc(100% + 8px); left:0; right:0;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  display:none;
+}
+.zpanel.open{ display:block; }
+.zlist{
+  max-height:220px;
+  overflow:auto;
+  display:flex; flex-direction:column; gap:6px;
+}
+.zopt{
+  text-align:start;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  color:var(--title);
+}
+.zopt.sel{ filter:brightness(1.08); }
+
+/* chips */
+.zchips{ display:flex; flex-wrap:wrap; gap:8px; }
+.zchip{
+  display:flex; align-items:center; gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--title);
+}
+.zchip button{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--value);
+  border-radius:999px;
+  width:22px; height:22px;
+  cursor:pointer;
+}
+
+/* checkbox block */
+.zcheck{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  width:100%;
+}
+.zcheck input[type=&quot;checkbox&quot;]{
+  width:18px;
+  height:18px;
+  margin:0;
+}
+.zcheck-text{
+  font-size:13px;
+  font-weight:800;
+  color:var(--title);
+}
+.actions-row{
+  justify-content:center;
+  flex-direction:row;
+  gap:12px;
+  flex-wrap:wrap; /* عشان التوست ينزل تحت */
+}
+
+.actions-row .toast{
+  flex-basis:100%;
+  text-align:center;
+  margin-top:10px;
+}
+
+/* ===== Values color everywhere ===== */
+input, select, textarea{
+  color: var(--value);
+  font-weight:600;
+}
+
+input::placeholder, textarea::placeholder{
+  color: var(--value);
+  opacity:.75;
+}
+
+/* DropDown + MultiSelect displayed value */
+.zdisplay .ztext{
+  color: var(--value);
+  font-weight:600;
+}
+.zdisplay .zplaceholder{
+  color: var(--value);
+  opacity:.75;
+}
+
+/* MultiSelect chips value */
+.zchip{
+  color: var(--value);
+}
+.zchip span{
+  color: var(--value);
+}
+.zchip button{
+  color: var(--value);
+}
+
+/* Radio values */
+.zpill{
+  color: var(--value);
+}
+
+
+/* ===== Radio (clear selected) ===== */
+.zradio{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.zpill{
+  position:relative;
+  padding:10px 12px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  transition: transform .14s ease, filter .14s ease, border-color .14s ease;
+}
+
+.zpill:hover{
+  transform: translateY(-1px);
+  filter:brightness(1.08);
+}
+
+/* indicator dot */
+.zpill::before{
+  content:&quot;&quot;;
+  width:8px; height:8px;
+  border-radius:999px;
+  border:1px solid var(--value);
+  display:inline-block;
+  margin-inline-end:8px;
+  vertical-align:middle;
+  background:transparent;
+}
+
+/* selected */
+.zpill.sel{
+  border-color: var(--value);
+  filter:brightness(1.12);
+  color: var(--title); /* المختار يبقى أبيض */
+}
+.zpill.sel::before{
+  background: var(--value);
+}
+
+/* ===== Matched Groups screen ===== */
+.picker-card{
+  background: linear-gradient(180deg, var(--card), var(--bg));
+  border-color: var(--value);
+}
+
+.picker-btn{
+  width:100%;
+  justify-content:center;
+}
+
+/* ===== Micro animations ===== */
+.btn, .zdisplay, .zopt, .zpill, .zchip, .zclear{
+  transition: transform .14s ease, filter .14s ease, background .14s ease;
+}
+
+.btn:hover, .zopt:hover, .zdisplay:hover, .zclear:hover{
+  transform: translateY(-1px);
+  filter:brightness(1.08);
+}
+
+.btn:active, .zopt:active, .zdisplay:active, .zpill:active{
+  transform: translateY(0px);
+  filter:brightness(1.02);
+}
+
+input[type=&quot;date&quot;], input[type=&quot;time&quot;], input[type=&quot;datetime-local&quot;]{
+  color-scheme: dark;
+  color: var(--value);
+}
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; } /* مهم لتوسيط النص */
+
+/* Back */
+.btn.back{
+  background:#16171a;      /* قريب من ألوانك */
+  border-color:var(--border);
+  color:var(--title);
+}
+
+/* Save */
+.btn.primary{
+  background:#2a2b2e;      /* مميز شوية */
+  border-color:#2a2b2e;
+  color:var(--title);
+}
+.actions-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap; /* التوست ينزل تحت */
+}
+
+/* الزرارين نفس العرض */
+.actions-row .action-btn{
+  flex: 1 1 0;
+  min-width: 0;        /* مهم عشان flex يقسم صح */
+}
+
+/* التوست تحتهم لوحده */
+.actions-row .toast{
+  flex-basis:100%;
+  width:100%;
+  text-align:center;
+  margin-top:10px;
+}</code></pre>
+
+        <h3><code>widget_logic.js</code></h3>
+        <pre><code>(function () {
+  // ========= CONFIG =========
+  // ✅ حط هنا الـAPI Name الحقيقي بتاع Functions عندك
+  const FUNC_FETCH = &quot;fetchmodulecondtionszc&quot;;     // FetchModuleCondtionsZc
+  const FUNC_SAVE  = &quot;savegroupsaddedzc&quot;;         // (هتعملها انت) تحفظ في Creator Groups_Added
+  const FUNC_LAST  = &quot;getlastgroupsaddedzc&quot;;      // (هتعملها انت) تجيب آخر Groups_Added للريكورد
+
+  const DEBUG = true;
+  const DBG = true; // خليها false بعد ما تخلص
+
+function group(label){
+  if(!DBG) return;
+  console.group(label);
+}
+function groupEnd(){
+  if(!DBG) return;
+  console.groupEnd();
+}
+function dump(label, obj){
+  if(!DBG) return;
+  try{
+    console.log(label, obj);
+  }catch{
+    console.log(label, String(obj));
+  }
+}
+function dumpType(label, v){
+  if(!DBG) return;
+  console.log(label, &quot;type=&quot;, typeof v, &quot;isArray=&quot;, Array.isArray(v), &quot;isNull=&quot;, v===null);
+}
+function dumpKeys(label, v){
+  if(!DBG) return;
+  if(v &amp;&amp; typeof v === &quot;object&quot;){
+    console.log(label, &quot;keys(&quot;, Object.keys(v).length, &quot;):&quot;, Object.keys(v));
+  }else{
+    console.log(label, &quot;no keys (not object)&quot;);
+  }
+}
+
+  // ========= Helpers =========
+  function log(...a){ if(DEBUG) console.log(...a); }
+  function pickRecordId(x){ return Array.isArray(x) ? x[0] : x; }
+
+  const $ = (sel, root=document) =&gt; root.querySelector(sel);
+  function el(tag, attrs={}, ...children){
+    const n = document.createElement(tag);
+    for(const [k,v] of Object.entries(attrs || {})){
+      if(k === &quot;class&quot;) n.className = v;
+      else if(k === &quot;text&quot;) n.textContent = v;
+      else if(k.startsWith(&quot;on&quot;) &amp;&amp; typeof v === &quot;function&quot;) n.addEventListener(k.slice(2), v);
+      else if(v !== undefined &amp;&amp; v !== null) n.setAttribute(k, v);
+    }
+    for(const c of children){
+      if(c === null || c === undefined) continue;
+      n.appendChild(typeof c === &quot;string&quot; ? document.createTextNode(c) : c);
+    }
+    return n;
+  }
+  function clear(node){ node.innerHTML = &quot;&quot;; }
+
+  function isEmptyVal(v){
+    if(v === null || v === undefined) return true;
+    if(Array.isArray(v)) return v.length === 0;
+    if(typeof v === &quot;string&quot;) return v.trim() === &quot;&quot;;
+    return false;
+  }
+  function normStr(v){
+    if(v === null || v === undefined) return &quot;&quot;;
+    if(Array.isArray(v)) return v.map(normStr).join(&quot;, &quot;);
+    return String(v);
+  }
+  function toListFromMulti(v){
+    // multi_values: &quot;A\nB\nC&quot; =&gt; [&quot;A&quot;,&quot;B&quot;,&quot;C&quot;]
+    if(!v) return [];
+    return String(v).split(&quot;\n&quot;).map(s=&gt;s.trim()).filter(Boolean);
+  }
+  function parseOptions(str){
+    if(!str) return [];
+    return String(str).split(&quot;\n&quot;).map(s=&gt;s.trim()).filter(Boolean);
+  }
+
+  function parseDateLike(value){
+    if(value === null || value === undefined) return null;
+    if(value instanceof Date &amp;&amp; !isNaN(value.getTime())) return value;
+
+    const s = String(value).trim();
+    if(!s) return null;
+
+    // Try native first (handles ISO like 2026-02-20T12:14:45+04:00)
+    const d0 = new Date(s);
+    if(!isNaN(d0.getTime())) return d0;
+
+    // DD-MM-YYYY or DD-MM-YYYY HH:mm
+    const m = s.match(/^(\d{2})-(\d{2})-(\d{4})(?:\s+(\d{2}):(\d{2}))?$/);
+    if(m){
+      const dd = Number(m[1]), mm = Number(m[2]) - 1, yy = Number(m[3]);
+      const hh = m[4] ? Number(m[4]) : 0;
+      const mi = m[5] ? Number(m[5]) : 0;
+      const d = new Date(yy, mm, dd, hh, mi, 0, 0);
+      if(!isNaN(d.getTime())) return d;
+    }
+    return null;
+  }
+
+  function compareBeforeAfter(leftVal, rightVal, mode){
+    // mode: &quot;Before&quot; | &quot;After&quot;
+    const dL = parseDateLike(leftVal);
+    const dR = parseDateLike(rightVal);
+    if(!dL || !dR) return false;
+    return mode === &quot;Before&quot; ? dL.getTime() &lt; dR.getTime() : dL.getTime() &gt; dR.getTime();
+  }
+
+  function getRecordValue(record, apiName){
+    if(!record || !apiName) return null;
+
+    // direct
+    if(Object.prototype.hasOwnProperty.call(record, apiName)) return record[apiName];
+
+    // fallback: sometimes apiName might come as &quot;Accounts.Phone&quot; etc.
+    const clean = String(apiName).split(&quot;.&quot;).pop();
+    if(Object.prototype.hasOwnProperty.call(record, clean)) return record[clean];
+
+    return null;
+  }
+
+  function evalSingleCondition(cond, record){
+    const op = cond?.condition_field;
+    const apiName = cond?.[&quot;field_name.api_name&quot;] || cond?.field_name?.api_name;
+    const recVal = getRecordValue(record, apiName);
+
+    // Is Empty / Is Not Empty
+    if(op === &quot;Is Empty&quot;) return isEmptyVal(recVal);
+    if(op === &quot;Is Not Empty&quot;) return !isEmptyVal(recVal);
+
+    // value vs multi_values rule
+    const rawValue = cond?.value;
+    const rawMulti = cond?.multi_values;
+
+    let compareValue = rawValue;
+    let multiList = [];
+
+    if(isEmptyVal(rawValue) &amp;&amp; !isEmptyVal(rawMulti)){
+      // use multi_values only if op not empty/not empty
+      multiList = toListFromMulti(rawMulti);
+    }
+
+    const left = recVal;
+
+    // Normalize for text ops
+    const leftStr = normStr(left);
+    const rightStr = normStr(compareValue);
+
+    switch(op){
+      case &quot;Equal&quot;:
+        if(multiList.length) return multiList.some(v =&gt; normStr(v) === leftStr);
+        return leftStr === rightStr;
+
+      case &quot;Not Equal&quot;:
+        if(multiList.length) return multiList.every(v =&gt; normStr(v) !== leftStr);
+        return leftStr !== rightStr;
+
+      case &quot;Contains&quot;:
+        if(Array.isArray(left)) {
+          if(multiList.length) return multiList.some(v =&gt; left.map(normStr).includes(normStr(v)));
+          return left.map(normStr).includes(rightStr);
+        }
+        if(multiList.length) return multiList.some(v =&gt; leftStr.includes(normStr(v)));
+        return leftStr.includes(rightStr);
+
+      case &quot;Not Contains&quot;:
+        if(Array.isArray(left)) {
+          if(multiList.length) return multiList.every(v =&gt; !left.map(normStr).includes(normStr(v)));
+          return !left.map(normStr).includes(rightStr);
+        }
+        if(multiList.length) return multiList.every(v =&gt; !leftStr.includes(normStr(v)));
+        return !leftStr.includes(rightStr);
+
+      case &quot;Starts With&quot;:
+        if(multiList.length) return multiList.some(v =&gt; leftStr.startsWith(normStr(v)));
+        return leftStr.startsWith(rightStr);
+
+      case &quot;Ends With&quot;:
+        if(multiList.length) return multiList.some(v =&gt; leftStr.endsWith(normStr(v)));
+        return leftStr.endsWith(rightStr);
+
+      case &quot;Before&quot;:
+      case &quot;After&quot;:
+        // dates only
+        if(multiList.length) return multiList.some(v =&gt; compareBeforeAfter(left, v, op));
+        return compareBeforeAfter(left, compareValue, op);
+
+      default:
+        return false;
+    }
+  }
+
+  function evalGroupConditions(group, record){
+    const conds = Array.isArray(group?.Conditions) ? group.Conditions : [];
+    if(conds.length === 0) return true;
+
+    let result = evalSingleCondition(conds[0], record);
+    for(let i=1; i&lt;conds.length; i++){
+      const c = conds[i];
+      const join = (c?.criteria || &quot;And&quot;).toLowerCase(); // And / Or
+      const r = evalSingleCondition(c, record);
+      result = join === &quot;or&quot; ? (result || r) : (result &amp;&amp; r);
+    }
+    return result;
+  }
+
+  function extractGroupsAndRecord(raw){
+  if(!raw || typeof raw !== &quot;object&quot;) return { groups: [], record: null, zc_module_id: null };
+
+  const record = raw.DataToCompare || raw.dataToCompare || raw.RecordToCompare || null;
+
+  const zc_module_id =
+    raw.zc_module_id ||
+    raw.zcModuleId ||
+    raw.ZC_MODULE_ID ||
+    null;
+
+  const groups = Object.keys(raw)
+    .filter(k =&gt; k !== &quot;DataToCompare&quot; &amp;&amp; k !== &quot;zc_module_id&quot; &amp;&amp; raw[k] &amp;&amp; typeof raw[k] === &quot;object&quot; &amp;&amp; raw[k].group_name)
+    .map(k =&gt; raw[k]);
+
+  return { groups, record, zc_module_id };
+}
+
+  function extractFunctionOutput(resp){
+  // أحيانًا بتبقى جوه data[0]
+  const r = (resp?.data &amp;&amp; Array.isArray(resp.data) &amp;&amp; resp.data[0]) ? resp.data[0] : resp;
+
+  let out =
+    r?.details?.output ??
+    r?.output ??
+    r?.details ??
+    null;
+
+  if(typeof out === &quot;string&quot;){
+    try { out = JSON.parse(out); } catch {}
+  }
+
+  // أحيانًا بيرجع wrapper تاني: { code, details: { output: &quot;...&quot; } }
+  if(out &amp;&amp; typeof out === &quot;object&quot; &amp;&amp; out.details &amp;&amp; out.details.output !== undefined){
+    let inner = out.details.output;
+    if(typeof inner === &quot;string&quot;){
+      try { inner = JSON.parse(inner); } catch {}
+    }
+    return inner;
+  }
+
+  return out;
+}
+
+  // ========= UI =========
+  const content = () =&gt; $(&quot;#content&quot;);
+  const ctx = () =&gt; $(&quot;#ctx&quot;);
+
+  function showLoading(text){
+    clear(content());
+    content().appendChild(
+      el(&quot;div&quot;, { class:&quot;card&quot; },
+        el(&quot;div&quot;, { class:&quot;row&quot; },
+          el(&quot;span&quot;, { class:&quot;badge&quot;, text:&quot;Loading&quot; }),
+          el(&quot;span&quot;, { class:&quot;msg&quot;, text: text || &quot;Loading...&quot; })
+        )
+      )
+    );
+  }
+
+  function showBlackMessage(msg){
+    clear(content());
+    content().appendChild(
+      el(&quot;div&quot;, { class:&quot;card&quot; },
+        el(&quot;div&quot;, { class:&quot;msg&quot;, text: msg })
+      )
+    );
+  }
+
+  function renderGroupPicker(matchedGroups, onPick){
+    clear(content());
+    const card = el(&quot;div&quot;, { class:&quot;card picker-card&quot; },
+      el(&quot;div&quot;, { class:&quot;row&quot; },
+        el(&quot;span&quot;, { class:&quot;badge&quot;, text:`Matched: ${matchedGroups.length}` }),
+        el(&quot;span&quot;, { class:&quot;msg&quot;, text:&quot;Select Group to filfil it:&quot; })
+      ),
+      el(&quot;div&quot;, { class:&quot;hr&quot; })
+    );
+
+    matchedGroups.forEach(g=&gt;{
+      card.appendChild(
+        el(&quot;button&quot;, {
+          class:&quot;btn primary  picker-btn&quot;,
+          onclick: () =&gt; onPick(g)
+        }, g.group_name)
+      );
+      card.appendChild(el(&quot;div&quot;,{class:&quot;spacer&quot;}));
+    });
+
+    content().appendChild(card);
+  }
+
+  function toInputDateValue(ddmmyyyy){
+    const d = parseDateLike(ddmmyyyy);
+    if(!d) return &quot;&quot;;
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,&quot;0&quot;);
+    const dd = String(d.getDate()).padStart(2,&quot;0&quot;);
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function toInputDateTimeValue(ddmmyyyy_hhmm){
+    const d = parseDateLike(ddmmyyyy_hhmm);
+    if(!d) return &quot;&quot;;
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth()+1).padStart(2,&quot;0&quot;);
+    const dd = String(d.getDate()).padStart(2,&quot;0&quot;);
+    const hh = String(d.getHours()).padStart(2,&quot;0&quot;);
+    const mi = String(d.getMinutes()).padStart(2,&quot;0&quot;);
+    return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+  }
+
+
+  function uniqStrList(arr){
+  return Array.from(new Set((arr||[]).map(String))).filter(Boolean);
+}
+function parseMultiDefault(defVal){
+  if(Array.isArray(defVal)) return defVal.map(String);
+  if(typeof defVal === &quot;string&quot;){
+    const s = defVal.trim();
+    if(!s) return [];
+    // لو جاية JSON array
+    if(s.startsWith(&quot;[&quot;) &amp;&amp; s.endsWith(&quot;]&quot;)){
+      try{
+        const j = JSON.parse(s);
+        if(Array.isArray(j)) return j.map(String);
+      }catch{}
+    }
+    // لو جاية &quot;A, B, C&quot;
+    return s.split(&quot;,&quot;).map(x=&gt;x.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+/** Single Select: بحث + Clear */
+function buildSelectSingle({ fid, name, opts, defVal, mandatory, placeholder=&quot;— Choice —&quot; }){
+  const wrap = el(&quot;div&quot;,{ class:&quot;zctrl&quot; });
+
+  const hidden = el(&quot;input&quot;, { type:&quot;hidden&quot;, &quot;data-fid&quot;: fid, &quot;data-name&quot;: name, value: defVal ?? &quot;&quot; });
+  if(mandatory) hidden.setAttribute(&quot;data-mandatory&quot;,&quot;true&quot;);
+
+  const textSpan = el(&quot;span&quot;,{ class: (defVal? &quot;ztext&quot;:&quot;zplaceholder&quot;), text: defVal || placeholder });
+  const clearBtn = el(&quot;button&quot;,{ class:&quot;zclear&quot;, type:&quot;button&quot;, onclick:(e)=&gt;{
+    e.stopPropagation();
+    setValue(&quot;&quot;);
+  }}, &quot;✕&quot;);
+  const display = el(&quot;div&quot;,{ class:&quot;zdisplay&quot;, onclick: ()=&gt; toggle(true) },
+    textSpan,
+    el(&quot;div&quot;,{ class:&quot;zactions&quot; },
+      clearBtn,
+      el(&quot;span&quot;,{ class:&quot;zcaret&quot;, text:&quot;▾&quot; })
+    )
+  );
+
+  const search = el(&quot;input&quot;,{ class:&quot;zsearch&quot;, type:&quot;text&quot;, placeholder:&quot;Search...&quot;, autocomplete:&quot;off&quot; });
+  const list = el(&quot;div&quot;,{ class:&quot;zlist&quot; });
+  const panel = el(&quot;div&quot;,{ class:&quot;zpanel&quot; }, search, list);
+
+  let isOpen = false;
+  let current = String(defVal || &quot;&quot;);
+
+  function setValue(v){
+    current = String(v || &quot;&quot;);
+    hidden.value = current;
+    textSpan.className = current ? &quot;ztext&quot; : &quot;zplaceholder&quot;;
+    textSpan.textContent = current || placeholder;
+    renderList(search.value || &quot;&quot;);
+  }
+
+  function renderList(q){
+    const query = String(q||&quot;&quot;).toLowerCase();
+    clear(list);
+
+    const filtered = (opts||[]).filter(o =&gt; String(o).toLowerCase().includes(query));
+    if(filtered.length === 0){
+      list.appendChild(el(&quot;div&quot;,{ class:&quot;help&quot;, text:&quot;No Result.&quot; }));
+      return;
+    }
+
+    filtered.forEach(opt=&gt;{
+      const o = String(opt);
+      const btn = el(&quot;button&quot;,{ type:&quot;button&quot;, class: &quot;zopt&quot; + (o===current ? &quot; sel&quot;:&quot;&quot;), onclick:()=&gt;{
+        setValue(o);
+        toggle(false);
+      }}, o);
+      list.appendChild(btn);
+    });
+  }
+
+  function toggle(open){
+    isOpen = open;
+    panel.classList.toggle(&quot;open&quot;, isOpen);
+    if(isOpen){
+      search.value = &quot;&quot;;
+      renderList(&quot;&quot;);
+      setTimeout(()=&gt; search.focus(), 0);
+    }
+  }
+
+  search.addEventListener(&quot;input&quot;, ()=&gt; renderList(search.value));
+
+  // close on outside click
+  document.addEventListener(&quot;click&quot;,(e)=&gt;{
+    if(!wrap.contains(e.target)) toggle(false);
+  });
+
+  // init list
+  renderList(&quot;&quot;);
+
+  wrap.appendChild(display);
+  wrap.appendChild(panel);
+  wrap.appendChild(hidden);
+  return wrap;
+}
+
+/** Multi Select: بحث + Chips + حذف */
+function buildSelectMulti({ fid, name, opts, defVal, mandatory }){
+  const wrap = el(&quot;div&quot;,{ class:&quot;zctrl&quot; });
+
+  const selected = uniqStrList(parseMultiDefault(defVal));
+  const hidden = el(&quot;input&quot;, { type:&quot;hidden&quot;, &quot;data-fid&quot;: fid, &quot;data-name&quot;: name, value: JSON.stringify(selected) });
+  hidden.setAttribute(&quot;data-json&quot;,&quot;array&quot;);
+  if(mandatory) hidden.setAttribute(&quot;data-mandatory&quot;,&quot;true&quot;);
+
+  const chips = el(&quot;div&quot;,{ class:&quot;zchips&quot; });
+  const displayText = el(&quot;span&quot;,{ class:&quot;zplaceholder&quot;, text:&quot;Choice...&quot; });
+
+  const clearBtn = el(&quot;button&quot;,{ class:&quot;zclear&quot;, type:&quot;button&quot;, onclick:(e)=&gt;{
+    e.stopPropagation();
+    selected.length = 0;
+    sync();
+  }}, &quot;✕&quot;);
+
+  const display = el(&quot;div&quot;,{ class:&quot;zdisplay&quot;, onclick: ()=&gt; toggle(true) },
+    el(&quot;div&quot;,{ style:&quot;display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;&quot; },
+      chips,
+      displayText
+    ),
+    el(&quot;div&quot;,{ class:&quot;zactions&quot; }, clearBtn, el(&quot;span&quot;,{ class:&quot;zcaret&quot;, text:&quot;▾&quot; }))
+  );
+
+  const search = el(&quot;input&quot;,{ class:&quot;zsearch&quot;, type:&quot;text&quot;, placeholder:&quot;Search...&quot;, autocomplete:&quot;off&quot; });
+  const list = el(&quot;div&quot;,{ class:&quot;zlist&quot; });
+  const panel = el(&quot;div&quot;,{ class:&quot;zpanel&quot; }, search, list);
+
+  let isOpen = false;
+
+  function sync(){
+    hidden.value = JSON.stringify(selected);
+    renderChips();
+    renderList(search.value || &quot;&quot;);
+  }
+
+  function renderChips(){
+    clear(chips);
+    if(selected.length === 0){
+      displayText.className = &quot;zplaceholder&quot;;
+      displayText.textContent = &quot;Choice...&quot;;
+      return;
+    }
+    displayText.className = &quot;zplaceholder&quot;;
+    displayText.textContent = &quot;&quot;;
+
+    selected.forEach(v=&gt;{
+      chips.appendChild(
+        el(&quot;div&quot;,{ class:&quot;zchip&quot; },
+          el(&quot;span&quot;,{ text:v }),
+          el(&quot;button&quot;,{ type:&quot;button&quot;, onclick:(e)=&gt;{ e.stopPropagation(); remove(v); }}, &quot;×&quot;)
+        )
+      );
+    });
+  }
+
+  function add(v){
+    v = String(v||&quot;&quot;).trim();
+    if(!v) return;
+    if(!selected.includes(v)) selected.push(v);
+    sync();
+  }
+
+  function remove(v){
+    const i = selected.indexOf(v);
+    if(i&gt;=0) selected.splice(i,1);
+    sync();
+  }
+
+  function renderList(q){
+    const query = String(q||&quot;&quot;).toLowerCase();
+    clear(list);
+
+    const filtered = (opts||[]).filter(o =&gt; String(o).toLowerCase().includes(query));
+    if(filtered.length === 0){
+      list.appendChild(el(&quot;div&quot;,{ class:&quot;help&quot;, text:&quot;No results found&quot; }));
+      return;
+    }
+
+    filtered.forEach(opt=&gt;{
+      const o = String(opt);
+      const isSel = selected.includes(o);
+      const btn = el(&quot;button&quot;,{ type:&quot;button&quot;, class:&quot;zopt&quot; + (isSel ? &quot; sel&quot;:&quot;&quot;), onclick:()=&gt;{
+        // toggle
+        if(isSel) remove(o); else add(o);
+      }}, o);
+      list.appendChild(btn);
+    });
+  }
+
+  function toggle(open){
+    isOpen = open;
+    panel.classList.toggle(&quot;open&quot;, isOpen);
+    if(isOpen){
+      search.value = &quot;&quot;;
+      renderList(&quot;&quot;);
+      setTimeout(()=&gt; search.focus(), 0);
+    }
+  }
+
+  search.addEventListener(&quot;input&quot;, ()=&gt; renderList(search.value));
+  document.addEventListener(&quot;click&quot;,(e)=&gt;{
+    if(!wrap.contains(e.target)) toggle(false);
+  });
+
+  // init
+  renderChips();
+  renderList(&quot;&quot;);
+  wrap.appendChild(display);
+  wrap.appendChild(panel);
+  wrap.appendChild(hidden);
+  return wrap;
+}
+
+/** Radio Pills + Clear */
+function buildRadioPills({ fid, name, opts, defVal, mandatory }){
+  const wrap = el(&quot;div&quot;, {});
+  const hidden = el(&quot;input&quot;,{ type:&quot;hidden&quot;, &quot;data-fid&quot;: fid, &quot;data-name&quot;: name, value: defVal ?? &quot;&quot; });
+  if(mandatory) hidden.setAttribute(&quot;data-mandatory&quot;,&quot;true&quot;);
+
+  const pills = el(&quot;div&quot;,{ class:&quot;zradio&quot; });
+
+  const clearBtn = el(&quot;button&quot;,{ class:&quot;btn&quot;, type:&quot;button&quot;, onclick:()=&gt;{
+    hidden.value = &quot;&quot;;
+    render();
+  }}, &quot;Delete Choice&quot;);
+
+  function render(){
+    clear(pills);
+    const cur = String(hidden.value || &quot;&quot;);
+    opts.forEach(o=&gt;{
+      const v = String(o);
+      pills.appendChild(
+        el(&quot;button&quot;,{ type:&quot;button&quot;, class:&quot;zpill&quot; + (v===cur ? &quot; sel&quot;:&quot;&quot;),
+          onclick:()=&gt;{
+            hidden.value = v;
+            render();
+          }
+        }, v)
+      );
+    });
+  }
+
+  render();
+  wrap.appendChild(pills);
+  wrap.appendChild(el(&quot;div&quot;,{ class:&quot;spacer&quot; }));
+  wrap.appendChild(clearBtn);
+  wrap.appendChild(hidden);
+  return wrap;
+}
+  function renderForm(group, prefillMap, onBack, onSave){
+    clear(content());
+
+    const header = el(&quot;div&quot;, { class:&quot;row&quot; },
+  el(&quot;span&quot;, { class:&quot;form-title&quot;, text: &quot;Group Name&quot; }),
+  el(&quot;span&quot;, { class:&quot;form-value&quot;, text: group.group_name })
+);
+
+    const card = el(&quot;div&quot;, { class:&quot;card&quot; }, header, el(&quot;div&quot;,{class:&quot;hr&quot;}));
+
+    const form = el(&quot;form&quot;, {});
+    const grid = el(&quot;div&quot;,{ class:&quot;field-grid&quot; });
+    form.appendChild(grid);
+    const fields = Array.isArray(group.Fields) ? group.Fields : [];
+
+    fields.forEach(f=&gt;{
+      const type = f.filed_type;
+      const name = f.filed_name;
+      const fid  = f.ID;
+      const mandatory = (f.mandatory === true || f.mandatory === &quot;true&quot;);
+
+      const savedVal = prefillMap?.[fid] ?? prefillMap?.[name];
+      const defVal = (savedVal !== undefined) ? savedVal : f.default_value;
+
+      const wrap = el(&quot;div&quot;, { class:&quot;field&quot; });
+      const lab = el(&quot;label&quot;, {},
+        name,
+        mandatory ? el(&quot;span&quot;,{class:&quot;req&quot;, text:&quot;*&quot;}): null
+      );
+      wrap.appendChild(lab);
+
+      let inputNode = null;
+
+      if(type === &quot;Multi Line&quot;){
+        inputNode = el(&quot;textarea&quot;, { &quot;data-fid&quot;: fid, &quot;data-name&quot;: name });
+        inputNode.value = defVal ?? &quot;&quot;;
+      }
+      else if(type === &quot;Checkbox&quot;){
+  const boxWrap = el(&quot;label&quot;, { class:&quot;zcheck&quot; });
+
+  const chk = el(&quot;input&quot;, { type:&quot;checkbox&quot;, &quot;data-fid&quot;: fid, &quot;data-name&quot;: name });
+  const v = String(defVal ?? &quot;&quot;).toLowerCase();
+  chk.checked = (v === &quot;true&quot; || v === &quot;1&quot; || v === &quot;yes&quot;);
+
+  const txt = el(&quot;span&quot;, { class:&quot;zcheck-text&quot;, text: name });
+
+  inputNode = el(&quot;div&quot;, { class:&quot;zcheck-holder&quot; }, boxWrap);
+  boxWrap.appendChild(chk);
+  boxWrap.appendChild(txt);
+
+  wrap.innerHTML = &quot;&quot;;
+  wrap.appendChild(inputNode);
+
+  if(mandatory){
+    chk.setAttribute(&quot;data-mandatory&quot;,&quot;true&quot;);
+  }
+
+  grid.appendChild(wrap);   // ✅ مهم
+  return;                   // ✅ بعد الإضافة
+}
+      else if(type === &quot;Radio&quot;){
+  const opts = parseOptions(f.options);
+  inputNode = buildRadioPills({
+    fid, name,
+    opts,
+    defVal: (defVal ?? &quot;&quot;),
+    mandatory
+  });
+}
+      else if(type === &quot;Drop Down&quot;){
+  const opts = parseOptions(f.options);
+  inputNode = buildSelectSingle({
+    fid, name,
+    opts,
+    defVal: (defVal ?? &quot;&quot;),
+    mandatory,
+    placeholder: &quot;— Choice —&quot;
+  });
+}
+      else if(type === &quot;Multi Select&quot;){
+  const opts = parseOptions(f.options);
+  inputNode = buildSelectMulti({
+    fid, name,
+    opts,
+    defVal,
+    mandatory
+  });
+}
+      else {
+        // default input types
+        let htmlType = &quot;text&quot;;
+        if(type === &quot;Email&quot;) htmlType = &quot;email&quot;;
+        if(type === &quot;Phone&quot;) htmlType = &quot;tel&quot;;
+        if(type === &quot;URL&quot;) htmlType = &quot;url&quot;;
+        if(type === &quot;Number&quot;) htmlType = &quot;number&quot;;
+        if(type === &quot;Date&quot;) htmlType = &quot;date&quot;;
+        if(type === &quot;Time&quot;) htmlType = &quot;time&quot;;
+        if(type === &quot;Date Time&quot;) htmlType = &quot;datetime-local&quot;;
+
+        inputNode = el(&quot;input&quot;, { type: htmlType, &quot;data-fid&quot;: fid, &quot;data-name&quot;: name });
+
+        if(type === &quot;Date&quot;) inputNode.value = toInputDateValue(defVal);
+        else if(type === &quot;Date Time&quot;) inputNode.value = toInputDateTimeValue(defVal);
+        else inputNode.value = defVal ?? &quot;&quot;;
+      }
+
+      if(mandatory){
+        inputNode.setAttribute(&quot;data-mandatory&quot;, &quot;true&quot;);
+      }
+
+      wrap.appendChild(inputNode);
+
+      // hint for options
+      
+
+      grid.appendChild(wrap);
+    });
+
+    const toast = el(&quot;div&quot;,{class:&quot;toast&quot;, id:&quot;toast&quot;});
+
+    const actions = el(&quot;div&quot;, { class:&quot;row actions-row&quot; },
+      onBack ? el(&quot;button&quot;, { class:&quot;btn back action-btn&quot;, type:&quot;button&quot;, onclick:onBack }, &quot;Back&quot;) : null,
+el(&quot;button&quot;, { class:&quot;btn primary action-btn&quot;, type:&quot;submit&quot; }, &quot;Save&quot;),
+      toast
+    );
+
+    form.addEventListener(&quot;submit&quot;, async (e)=&gt;{
+      e.preventDefault();
+
+      // Collect + validate mandatory
+      const valuesById = {};
+      const valuesByName = {};
+      let missing = [];
+
+      // Inputs
+      const nodes = form.querySelectorAll(&quot;[data-fid]&quot;);
+      nodes.forEach(node=&gt;{
+        const fid = node.getAttribute(&quot;data-fid&quot;);
+        const nm  = node.getAttribute(&quot;data-name&quot;);
+        const mandatory = node.getAttribute(&quot;data-mandatory&quot;) === &quot;true&quot;;
+
+        let val;
+
+        if(node.getAttribute(&quot;data-type&quot;) === &quot;radio&quot;){
+          const checked = node.querySelector(`input[type=&quot;radio&quot;][name=&quot;${fid}&quot;]:checked`);
+          val = checked ? checked.value : &quot;&quot;;
+        }
+        else if(node.tagName === &quot;SELECT&quot; &amp;&amp; node.multiple){
+          val = Array.from(node.selectedOptions).map(o=&gt;o.value);
+        }
+        else if(node.type === &quot;checkbox&quot;){
+          val = node.checked ? &quot;true&quot; : &quot;false&quot;;
+        }
+        else{
+          if(node.getAttribute(&quot;data-json&quot;) === &quot;array&quot;){
+          try { val = JSON.parse(node.value || &quot;[]&quot;); }
+          catch { val = []; }
+        } else {
+          val = node.value;
+        }
+        }
+
+        valuesById[fid] = val;
+        valuesByName[nm] = val;
+
+        if(mandatory){
+          const empty = (Array.isArray(val) ? val.length === 0 : String(val||&quot;&quot;).trim()===&quot;&quot;);
+          if(empty) missing.push(nm);
+        }
+      });
+
+      if(missing.length){
+        toast.className = &quot;toast err&quot;;
+        toast.textContent = &quot;You must fill : &quot; + missing.join(&quot;، &quot;);
+        return;
+      }
+
+      toast.className = &quot;toast&quot;;
+      toast.textContent = &quot;Saving....&quot;;
+
+      try{
+        await onSave({
+          group,
+          valuesById,
+          valuesByName,
+          // نخزن الاتنين عشان أي استهلاك لاحق يبقى سهل
+          value_json: JSON.stringify({
+            group_id: group.ID,
+            group_name: group.group_name,
+            valuesById,
+            valuesByName,
+            saved_at: new Date().toISOString()
+          })
+        });
+
+        toast.className = &quot;toast ok&quot;;
+        toast.textContent = &quot;Saved ✅&quot;;
+      }catch(err){
+        console.error(err);
+        toast.className = &quot;toast err&quot;;
+        toast.textContent = &quot;Failed To Save❌&quot;;
+      }
+    });
+
+    form.appendChild(actions);   
+    card.appendChild(form);
+    content().appendChild(card);
+  }
+
+  function renderSavedView(saved, onEdit, onChooseGroup){
+    clear(content());
+    const card = el(&quot;div&quot;,{class:&quot;card&quot;},
+      el(&quot;div&quot;,{class:&quot;row&quot;},
+        el(&quot;span&quot;,{class:&quot;badge&quot;, text:&quot;Last Saved&quot;}),
+        el(&quot;span&quot;,{text: saved?.group_name || &quot;—&quot;})
+      ),
+      el(&quot;div&quot;,{class:&quot;hr&quot;}),
+      el(&quot;div&quot;,{class:&quot;msg&quot;, text:&quot;This is the last data that was recorded. You can edit it (it will make a new record) or choose another set.&quot;}),
+      el(&quot;div&quot;,{class:&quot;kv&quot;}, JSON.stringify(saved, null, 2)),
+      el(&quot;div&quot;,{class:&quot;hr&quot;}),
+      el(&quot;div&quot;,{class:&quot;row&quot;},
+        el(&quot;button&quot;,{class:&quot;btn primary  picker-btn&quot;, onclick:onEdit}, &quot;Edit&quot;),
+        el(&quot;button&quot;,{class:&quot;btn&quot;, onclick:onChooseGroup}, &quot;Select Other Group..&quot;)
+      )
+    );
+    content().appendChild(card);
+  }
+
+  // ========= CRM Functions =========
+async function crmExecute(funcName, argsObj){
+  const req_data = { arguments: JSON.stringify(argsObj || {}) };
+
+  group(`[CRM.FUNCTIONS.execute] ${funcName}`);
+  try{
+    dump(&quot;argsObj:&quot;, argsObj);
+    dump(&quot;req_data:&quot;, req_data);
+
+    const resp = await ZOHO.CRM.FUNCTIONS.execute(funcName, req_data);
+
+    dump(&quot;RAW resp:&quot;, resp);
+    dumpType(&quot;RAW resp&quot;, resp);
+    dumpKeys(&quot;RAW resp&quot;, resp);
+
+    const out = extractFunctionOutput(resp);
+
+    dump(&quot;extractFunctionOutput(out):&quot;, out);
+    dumpType(&quot;out&quot;, out);
+    dumpKeys(&quot;out&quot;, out);
+
+    return out;
+  } finally {
+    groupEnd();
+  }
+}
+
+async function fetchModuleConditions(module_api_name, record_id){
+  group(&quot;[fetchModuleConditions]&quot;);
+  try{
+    dump(&quot;module_api_name:&quot;, module_api_name);
+    dump(&quot;record_id:&quot;, record_id);
+
+    // ✅ ابعتهم كـ params مباشرة (زي Postman)
+    const out = await crmExecute(FUNC_FETCH, {
+      module_api_name: String(module_api_name),
+      record_id: String(record_id)
+    });
+
+    // out ممكن يرجع Object أو String JSON
+    let raw = out;
+    if(typeof raw === &quot;string&quot;){
+      dump(&quot;out is string, trying JSON.parse...&quot;, raw);
+      try { raw = JSON.parse(raw); } catch(e){ return raw; }
+    }
+
+    dump(&quot;RAW parsed object:&quot;, raw);
+    dumpKeys(&quot;RAW parsed object&quot;, raw);
+
+    return raw;
+  } finally {
+    groupEnd();
+  }
+}
+
+  async function saveGroupsAdded(payload){
+    // payload: {module_api_name, record_id, crm_module_zc_id, fields_group_zc_id, value_json}
+    // انت هتعمل Function دي في CRM
+    return await crmExecute(FUNC_SAVE, payload);
+  }
+
+  async function getLastGroupsAdded(record_id, group_id){
+  return await crmExecute(FUNC_LAST, {
+    crm_record_id: String(record_id),
+    group_id: String(group_id)
+  });
+}
+
+  // ========= Main =========
+  ZOHO.embeddedApp.on(&quot;PageLoad&quot;, async function (payload) {
+    console.clear();
+    log(&quot;PageLoad:&quot;, payload);
+    const module_api_name = payload?.Entity || payload?.entity || null;
+    const record_id = payload?.EntityId ? String(pickRecordId(payload.EntityId)) : null;
+    group(&quot;[PageLoad Context]&quot;);
+    dump(&quot;payload:&quot;, payload);
+    dump(&quot;module_api_name:&quot;, module_api_name);
+    dump(&quot;record_id:&quot;, record_id);
+    groupEnd();
+    ctx().textContent = module_api_name &amp;&amp; record_id ? `${module_api_name} • ${record_id}` : &quot;&quot;;
+    if(!module_api_name || !record_id){
+      showBlackMessage(&quot;مش قادر أحدد الـModule أو الـRecord في الـContext الحالي.&quot;);
+      return;
+    }
+    showLoading(&quot;&quot;);
+    // 1) حاول تجيب آخر Save (اختياري)
+    
+    // 2) هات groups map
+    let raw = null;
+    try{
+      raw = await fetchModuleConditions(module_api_name, record_id);
+    }catch(e){
+      console.error(e);
+      showBlackMessage(&quot;فشل استدعاء FetchModuleCondtionsZc.&quot;);
+      return;
+    }
+    if(!raw || typeof raw !== &quot;object&quot;){
+      console.error(&quot;FetchModuleCondtionsZc RAW output:&quot;, raw);
+  showBlackMessage(&quot;الـFunction رجّعت نتيجة غير متوقعة. افتح الـConsole وشوف FetchModuleCondtionsZc RAW output.&quot;);
+  return;
+    }
+    group(&quot;[FetchModuleCondtionsZc Result]&quot;);
+dump(&quot;raw:&quot;, raw);
+dumpType(&quot;raw&quot;, raw);
+dumpKeys(&quot;raw&quot;, raw);
+groupEnd();
+   const { groups, record, zc_module_id } = extractGroupsAndRecord(raw);
+console.log(&quot;zc_module_id =&gt;&quot;, zc_module_id);
+   group(&quot;[extractGroupsAndRecord]&quot;);
+dump(&quot;groups count:&quot;, groups?.length);
+dump(&quot;first group sample:&quot;, groups?.[0]);
+dump(&quot;record:&quot;, record);
+dumpKeys(&quot;record&quot;, record);
+groupEnd();
+
+if(!record){
+  group(&quot;[NO DataToCompare]&quot;);
+  dump(&quot;raw keys:&quot;, raw &amp;&amp; typeof raw===&quot;object&quot; ? Object.keys(raw) : raw);
+  // جرّب تلقط record من أي key شبهها
+  const candidates = [
+    raw?.DataToCompare,
+    raw?.dataToCompare,
+    raw?.RecordToCompare,
+    raw?.recordToCompare,
+    raw?.data_to_compare,
+    raw?.record,
+    raw?.data
+  ].filter(Boolean);
+
+  dump(&quot;record candidates count:&quot;, candidates.length);
+  candidates.forEach((c,i)=&gt;{
+    dump(`candidate[${i}]`, c);
+    dumpType(`candidate[${i}]`, c);
+    dumpKeys(`candidate[${i}]`, c);
+  });
+
+  groupEnd();
+
+  showBlackMessage(&quot;NO DataToCompare&quot;);
+  return;
+}
+let lastSaved = null;
+    // 3) فلترة الجروبات اللي شروطها True
+    const matched = groups.filter(g =&gt; evalGroupConditions(g, record));
+    let currentGroup = null;
+
+function normalizeLastSaved(ls){
+  if(ls &amp;&amp; typeof ls === &quot;object&quot; &amp;&amp; typeof ls.value === &quot;string&quot;){
+    try{
+      const parsed = JSON.parse(ls.value);
+      return { ...ls, ...parsed };
+    }catch{}
+  }
+  return ls;
+}
+
+function hasSavedData(ls){
+  if(!ls || typeof ls !== &quot;object&quot;) return false;
+  if(Object.keys(ls).length === 0) return false;
+  if(Object.keys(ls).length === 1 &amp;&amp; ls.api_name) return false;
+
+  return Boolean(
+    (typeof ls.value === &quot;string&quot; &amp;&amp; ls.value.trim() !== &quot;&quot;) ||
+    ls.group_id || ls.group_name || ls.fields_group ||
+    (ls.valuesById &amp;&amp; Object.keys(ls.valuesById).length) ||
+    (ls.valuesByName &amp;&amp; Object.keys(ls.valuesByName).length)
+  );
+}
+function getCreatorIdsForGroup(group){
+  const crm_module_creator_id = zc_module_id ? String(zc_module_id) : null;
+
+  const fields_group_creator_id =
+    group?.ID ||
+    group?.id ||
+    group?.zc_id ||
+    group?.creator_id ||
+    group?.fields_group_creator_id ||
+    null;
+
+  return { crm_module_creator_id, fields_group_creator_id };
+}
+async function loadLastSavedForGroup(g){
+  const { fields_group_creator_id } = getCreatorIdsForGroup(g);
+
+  if(!fields_group_creator_id){
+    console.log(&quot;Missing fields_group_creator_id in group:&quot;, g);
+    return null;
+  }
+
+  try{
+    let ls = await getLastGroupsAdded(record_id, String(fields_group_creator_id));
+    if(typeof ls === &quot;string&quot;){
+      try { ls = JSON.parse(ls); } catch {}
+    }
+    ls = normalizeLastSaved(ls);
+    return hasSavedData(ls) ? ls : null;
+  }catch(e){
+    console.log(&quot;getLastGroupsAdded failed:&quot;, e);
+    return null;
+  }
+}
+
+function showSavedScreen(){
+  renderSavedView(
+    lastSaved,
+    onEditSaved,
+    onChooseAnotherGroup
+  );
+}
+
+function onChooseAnotherGroup(){
+  if(matched.length === 1){
+  openPickedGroup(matched[0], false).catch((e)=&gt;{
+    console.error(e);
+    showBlackMessage(&quot;An error occurred while opening the group.&quot;);
+  });
+}else{
+  renderGroupPicker(matched, (g)=&gt; {
+    openPickedGroup(g, true).catch((e)=&gt;{
+      console.error(e);
+      showBlackMessage(&quot;An error occurred while opening the group.&quot;);
+    });
+  });
+}
+}
+
+function onEditSaved(){
+  const g = currentGroup;
+  if(!g){
+    showBlackMessage(&quot;No selected group in context.&quot;);
+    return;
+  }
+
+  const prefill = lastSaved?.valuesById || lastSaved?.valuesByName || {};
+
+  renderForm(
+    g,
+    prefill,
+    showSavedScreen,
+    async ({ group, value_json }) =&gt; {
+  const { crm_module_creator_id, fields_group_creator_id } = getCreatorIdsForGroup(group);
+
+  if(!crm_module_creator_id || !fields_group_creator_id){
+    console.log(&quot;Missing Creator IDs:&quot;, { crm_module_creator_id, fields_group_creator_id, group });
+    throw new Error(&quot;Creator IDs missing (crm_module / fields_group). Check fetchmodulecondtionszc output keys.&quot;);
+  }
+
+  const payloadToSave = {
+  crm_record_id: String(record_id),
+  crm_module_api_name: String(module_api_name),          // ✅ NEW
+  crm_module_zc_id: String(crm_module_creator_id),       // ✅ RENAMED
+  fields_group: String(fields_group_creator_id),
+  value: String(value_json)
+};
+
+  console.log(&quot;SAVE payload =&gt;&quot;, payloadToSave);
+
+  await saveGroupsAdded(payloadToSave);
+
+  // بعد الحفظ هات آخر Saved للجروب ده
+  lastSaved = await loadLastSavedForGroup(group);
+}
+  );
+}
+
+async function openPickedGroup(g, withBack){
+  currentGroup = g;
+
+  showLoading(&quot;Loading last saved data...&quot;);
+  lastSaved = await loadLastSavedForGroup(g);
+
+  // ✅ لو فيه بيانات قديمة =&gt; هنفتح الفورم مباشرة بالقيم (Edit تلقائي)
+  const prefill = lastSaved?.valuesById || lastSaved?.valuesByName || null;
+
+  renderForm(
+    g,
+    prefill,
+    withBack
+      ? () =&gt; renderGroupPicker(matched, (x)=&gt; {
+          openPickedGroup(x, true).catch((e)=&gt;{
+            console.error(e);
+            showBlackMessage(&quot;An error occurred while opening the group.&quot;);
+          });
+        })
+      : null,
+    async ({ group, value_json }) =&gt; {
+      // استخدم نفس منطق الـ IDs اللي عندك في الحفظ (ما غيرتوش هنا)
+      const { crm_module_creator_id, fields_group_creator_id } = getCreatorIdsForGroup(group);
+
+      if(!crm_module_creator_id || !fields_group_creator_id){
+        console.log(&quot;Missing Creator IDs:&quot;, { crm_module_creator_id, fields_group_creator_id, group });
+        throw new Error(&quot;Creator IDs missing (crm_module / fields_group). Check fetchmodulecondtionszc output keys.&quot;);
+      }
+
+      const payloadToSave = {
+  crm_record_id: String(record_id),
+  crm_module_api_name: String(module_api_name),          // ✅ NEW
+  crm_module_zc_id: String(crm_module_creator_id),       // ✅ RENAMED
+  fields_group: String(fields_group_creator_id),
+  value: String(value_json)
+};
+
+      console.log(&quot;SAVE payload =&gt;&quot;, payloadToSave);
+
+      await saveGroupsAdded(payloadToSave);
+
+      // ✅ تحديث lastSaved بعد الحفظ (اختياري)
+      lastSaved = await loadLastSavedForGroup(group);
+    }
+  );
+}
+    // Normal flow
+if(matched.length === 0){
+  showBlackMessage(&quot;There is no group that matches the requirements.&quot;);
+  return;
+}
+if(matched.length === 1){
+  await openPickedGroup(matched[0], false);
+  return;
+}
+renderGroupPicker(matched, (g)=&gt; {
+  openPickedGroup(g, true).catch((e)=&gt;{
+    console.error(e);
+    showBlackMessage(&quot;An error occurred while opening the group.&quot;);
+  });
+});
+  });
+
+  ZOHO.embeddedApp.init();
+})();</code></pre>
+      </details>
+    </section>
+
+    <section id="usage" class="card">
+      <h2><span class="lang-ar">8) طريقة الاستخدام للعميل</span><span class="lang-en">8) How the Client Uses It</span></h2>
+
+      <div class="lang-ar">
+        <h3>8.1 إعداد Groups داخل Zoho Creator</h3>
+        <ol>
+          <li>افتح Creator App: <b>CRM Schema Hub</b>.</li>
+          <li>تأكد أن الموديول موجود داخل <b>CRM_Modules</b> وأنه visible.</li>
+          <li>ادخل <b>Fields_Groups</b> واضغط Add:
+            <ul>
+              <li>اختر <b>CRM_Module</b></li>
+              <li>حدد <b>group_name</b> (Unique)</li>
+              <li>أضف <b>Conditions</b> (اختياري) لتحديد متى يظهر الجروب</li>
+              <li>أضف <b>Fields_Details</b> لتعريف الحقول المطلوبة داخل الجروب</li>
+            </ul>
+          </li>
+          <li>احفظ.</li>
+        </ol>
+
+        <h3>8.2 استخدام Widget داخل Zoho CRM</h3>
+        <ol>
+          <li>افتح أي Record في Module مستهدف (Accounts أو غيره).</li>
+          <li>من الـRelated List: افتح <b>Groups Widget</b>.</li>
+          <li>لو يوجد أكثر من جروب مطابق للشروط → اختر جروب.</li>
+          <li>املأ الحقول واضغط Save.</li>
+          <li>بعد الحفظ:
+            <ul>
+              <li>سيظهر GroupName في <b>Accounts_Lists</b></li>
+              <li>سيتم تحديث <b>Fields_Group_Search</b></li>
+              <li>سيتم إنشاء/تحديث صفوف في subform <b>Fields_Groups_Details</b></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lang-en">
+        <h3>8.1 Configure groups in Zoho Creator</h3>
+        <ol>
+          <li>Open Creator App: <b>CRM Schema Hub</b>.</li>
+          <li>Ensure the module exists in <b>CRM_Modules</b> and is visible.</li>
+          <li>Go to <b>Fields_Groups</b> and Add:
+            <ul>
+              <li>Select <b>CRM_Module</b></li>
+              <li>Set <b>group_name</b> (Unique)</li>
+              <li>Add <b>Conditions</b> (optional) to control when it applies</li>
+              <li>Add <b>Fields_Details</b> to define the group dynamic form</li>
+            </ul>
+          </li>
+          <li>Save.</li>
+        </ol>
+
+        <h3>8.2 Use the widget inside Zoho CRM</h3>
+        <ol>
+          <li>Open a record in a target module (Accounts or others).</li>
+          <li>From Related Lists, open <b>Groups Widget</b>.</li>
+          <li>If multiple matched groups → pick one.</li>
+          <li>Fill the fields and click Save.</li>
+          <li>After save:
+            <ul>
+              <li>GroupName will appear in <b>Accounts_Lists</b></li>
+              <li><b>Fields_Group_Search</b> is updated</li>
+              <li>Subform <b>Fields_Groups_Details</b> rows are created/updated</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="filtering" class="card">
+      <h2><span class="lang-ar">9) البحث والفلترة داخل CRM</span><span class="lang-en">9) Search & Filtering in CRM</span></h2>
+
+      <div class="lang-ar">
+        هذا الجزء يشرح كيف العميل يقدر يعمل Filters/Views على البيانات التي تم تخزينها بواسطة الـWidget.
+
+        <h3>9.1 فلترة بالجروب (الموصى به)</h3>
+        استخدم <b>Accounts_Lists</b> (Multi-select picklist) لإنشاء View مثل:
+        <pre><code>Accounts_Lists contains "VIP Accounts"</code></pre>
+
+        <h3>9.2 بحث نصي على القيم</h3>
+        استخدم <b>Fields_Group_Search</b> (Multi-line text). مثال:
+        <pre><code>Fields_Group_Search contains "Tier = Gold"</code></pre>
+
+        <h3>9.3 لماذا Fields_Group_Search مهم؟</h3>
+        لأن Zoho CRM UI لا يعطي دائمًا فلترة سهلة على subform rows (حسب نوع الـReport/Module).  
+        لذلك وجود Search Index نصي يجعل الـFiltering أبسط للعميل.
+
+        <div class="callout">
+          <div class="title">شكل النص المخزن</div>
+          يتم بناء النص باستخدام:
+          <ul>
+            <li>GroupComma = <code>■</code></li>
+            <li>FieldComma = <code>•</code></li>
+          </ul>
+          مثال:
+          <pre><code>■VIP Accounts
+•Tier = Gold
+•Renewal Date = 2026-12-31</code></pre>
+        </div>
+
+        <h3>9.4 فلترة عبر API (COQL) – مثال</h3>
+        يمكن للعميل/التكامل عمل COQL query مثل:
+        <pre><code>{ &quot;select_query&quot;: &quot;select id, Account_Name from Accounts where Fields_Group_Search like &#x27;%Tier = Gold%&#x27;&quot; }</code></pre>
+      </div>
+
+      <div class="lang-en">
+        This section explains how the customer can filter/search data saved via the widget.
+
+        <h3>9.1 Filter by group (recommended)</h3>
+        Use <b>Accounts_Lists</b> (Multi-select picklist) to build Views:
+        <pre><code>Accounts_Lists contains "VIP Accounts"</code></pre>
+
+        <h3>9.2 Text search on values</h3>
+        Use <b>Fields_Group_Search</b> (Multi-line text), e.g.:
+        <pre><code>Fields_Group_Search contains "Tier = Gold"</code></pre>
+
+        <h3>9.3 Why Fields_Group_Search is important</h3>
+        Zoho CRM UI does not always provide easy subform-row filtering in standard Views/Reports.  
+        A text “search index” field makes filtering straightforward.
+
+        <div class="callout">
+          <div class="title">Stored text format</div>
+          Built using:
+          <ul>
+            <li>GroupComma = <code>■</code></li>
+            <li>FieldComma = <code>•</code></li>
+          </ul>
+          Example:
+          <pre><code>■VIP Accounts
+•Tier = Gold
+•Renewal Date = 2026-12-31</code></pre>
+        </div>
+
+        <h3>9.4 API filtering (COQL) – example</h3>
+        Example COQL query:
+        <pre><code>{ &quot;select_query&quot;: &quot;select id, Account_Name from Accounts where Fields_Group_Search like &#x27;%Tier = Gold%&#x27;&quot; }</code></pre>
+      </div>
+    </section>
+
+    <section id="deployment" class="card">
+      <h2><span class="lang-ar">10) خطوات النشر (Deployment)</span><span class="lang-en">10) Deployment Checklist</span></h2>
+
+      <div class="lang-ar">
+        <h3>10.1 في Zoho Creator</h3>
+        <ul>
+          <li>استيراد/إنشاء App: <b>CRM Schema Hub</b>.</li>
+          <li>تأكد من وجود Reports بأسماء API:
+            <ul>
+              <li><code>All_Fields_Groups</code></li>
+              <li><code>Conditions_Details_Report</code></li>
+              <li><code>All_Field_Details</code></li>
+              <li><code>Groups_Added_Report</code></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>10.2 في Zoho CRM</h3>
+        <ul>
+          <li>إنشاء الحقول المطلوبة في كل Module (Accounts_Lists / Fields_Group_Search / Fields_Groups_Details).</li>
+          <li>إنشاء CRM Functions (Deluge) بالأسماء:
+            <ul>
+              <li><code>fetchmodulecondtionszc</code></li>
+              <li><code>savegroupsaddedzc</code></li>
+              <li><code>getlastgroupsaddedzc</code></li>
+              <li><code>RestorePicklistValuesToUsed</code> (مساعدة)</li>
+            </ul>
+          </li>
+          <li>إنشاء Connections:
+            <ul>
+              <li><code>crm</code>: لاستخدام Zoho CRM APIs (settings/fields, layouts...)</li>
+              <li><code>creator</code>: لاستخدام Zoho Creator Data API</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>10.3 نشر الـWidget داخل CRM</h3>
+        <ul>
+          <li>ارفع ملفات الـWidget (app/) ضمن Widget/Extension.</li>
+          <li>اربط الـWidget كـ <b>Custom Related List Widget</b> داخل modules المطلوبة.</li>
+          <li>اختبر على Record فعلي وتأكد أن PageLoad payload يرجّع Entity/EntityId.</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="title">نقطة حاسمة</div>
+          لو الـFunction API names مختلفة أو الـConnections أسماءها مختلفة، عدلها في <code>widget_logic.js</code> وداخل الـDeluge.
+        </div>
+      </div>
+
+      <div class="lang-en">
+        <h3>10.1 Zoho Creator</h3>
+        <ul>
+          <li>Import/build the app: <b>CRM Schema Hub</b>.</li>
+          <li>Ensure report API names exist:
+            <ul>
+              <li><code>All_Fields_Groups</code></li>
+              <li><code>Conditions_Details_Report</code></li>
+              <li><code>All_Field_Details</code></li>
+              <li><code>Groups_Added_Report</code></li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>10.2 Zoho CRM</h3>
+        <ul>
+          <li>Create required fields in each module (Accounts_Lists / Fields_Group_Search / Fields_Groups_Details).</li>
+          <li>Create CRM Functions (Deluge) with these API names:
+            <ul>
+              <li><code>fetchmodulecondtionszc</code></li>
+              <li><code>savegroupsaddedzc</code></li>
+              <li><code>getlastgroupsaddedzc</code></li>
+              <li><code>RestorePicklistValuesToUsed</code> (helper)</li>
+            </ul>
+          </li>
+          <li>Create connections:
+            <ul>
+              <li><code>crm</code>: to call Zoho CRM APIs (settings/fields, layouts...)</li>
+              <li><code>creator</code>: to call Zoho Creator Data API</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>10.3 Deploy the widget inside CRM</h3>
+        <ul>
+          <li>Upload widget files (app/ folder) as a CRM widget/extension.</li>
+          <li>Embed it as a <b>Custom Related List Widget</b> in target modules.</li>
+          <li>Test on a real record and verify PageLoad returns Entity/EntityId.</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="title">Critical</div>
+          If function API names or connection names differ, update them in <code>widget_logic.js</code> and in Deluge.
+        </div>
+      </div>
+    </section>
+
+    <section id="agile" class="card">
+      <h2><span class="lang-ar">11) منهجية التنفيذ (Agile)</span><span class="lang-en">11) Delivery Method (Agile)</span></h2>
+
+      <div class="lang-ar">
+        تم التعامل مع التنفيذ بمنهجية <b>Agile</b> (تكرارية Iterative) بالشكل التالي:
+        <ul>
+          <li><b>User Story</b>: “كمستخدم CRM أريد اختيار Group لRecord وإدخال حقول خاصة بالجروب ثم أستطيع فلترة هذه البيانات لاحقًا”.</li>
+          <li><b>Iteration 1</b>: بناء Creator Hub (Groups/Fields/Conditions) + Function Fetch.</li>
+          <li><b>Iteration 2</b>: بناء Widget UI ديناميكي + تنفيذ شروط الظهور + Save.</li>
+          <li><b>Iteration 3</b>: تحسينات Search/Filter (Accounts_Lists + Fields_Group_Search) + دعم Prefill (LastAdded).</li>
+          <li><b>Definition of Done</b>:
+            <ul>
+              <li>Group يظهر فقط عند تحقق الشروط.</li>
+              <li>الحفظ يكتب في Creator ويحدث Record داخل CRM.</li>
+              <li>يمكن عمل View/Filter على البيانات بسهولة.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        The work followed an <b>Agile</b> (iterative) approach:
+        <ul>
+          <li><b>User Story</b>: “As a CRM user, I want to select a Group for a record, fill group-specific fields, then be able to filter/search those values later.”</li>
+          <li><b>Iteration 1</b>: Build Creator Hub (Groups/Fields/Conditions) + Fetch function.</li>
+          <li><b>Iteration 2</b>: Build dynamic widget UI + conditions evaluation + Save flow.</li>
+          <li><b>Iteration 3</b>: Improve Search/Filter (Accounts_Lists + Fields_Group_Search) + Prefill (LastAdded).</li>
+          <li><b>Definition of Done</b>:
+            <ul>
+              <li>Groups appear only when conditions match.</li>
+              <li>Saving logs in Creator and updates CRM record.</li>
+              <li>Filtering/searching works reliably for end users.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="limitations" class="card">
+      <h2><span class="lang-ar">12) حدود معروفة وتطويرات مقترحة</span><span class="lang-en">12) Known Limitations & Improvements</span></h2>
+
+      <div class="lang-ar">
+        <h3>حدود معروفة</h3>
+        <ul>
+          <li><b>Pagination</b>: استدعاءات Creator تستخدم <code>limit=200</code>. إذا زاد العدد عن ذلك، يلزم pagination.</li>
+          <li><b>Complex Criteria Pattern</b>: يوجد حقل <code>criteria_pattern</code> في Creator، لكن الـWidget حاليًا يقيم الشروط بشكل تسلسلي AND/OR فقط.</li>
+          <li><b>تعميم أسماء الحقول</b>: الدالة <code>savegroupsaddedzc</code> تستخدم API names ثابتة (Accounts_Lists...).</li>
+          <li><b>تحديث picklist values</b> عبر layouts قد يحتاج صلاحيات/Scopes إضافية حسب Org.</li>
+        </ul>
+
+        <h3>تحسينات مقترحة</h3>
+        <ul>
+          <li>دعم <b>criteria_pattern</b> بالكامل (مثل: (1 AND 2) OR 3).</li>
+          <li>إضافة شاشة Admin داخل Widget لاختيار group من كل groups وليس فقط matched (اختياري).</li>
+          <li>توحيد أسماء الحقول عبر “Template” يتم إنشاؤه آليًا على كل Module مستهدف.</li>
+          <li>إضافة “Versioning” في Creator لGroups_Added + Change log.</li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        <h3>Known limitations</h3>
+        <ul>
+          <li><b>Pagination</b>: Creator calls use <code>limit=200</code>. If you exceed that, implement pagination.</li>
+          <li><b>Complex Criteria Pattern</b>: Creator has <code>criteria_pattern</code> but widget currently evaluates sequential AND/OR only.</li>
+          <li><b>Hard-coded field API names</b>: <code>savegroupsaddedzc</code> uses fixed field API names (Accounts_Lists...).</li>
+          <li><b>Picklist/layout updates</b> may require additional permissions/scopes depending on the org.</li>
+        </ul>
+
+        <h3>Suggested improvements</h3>
+        <ul>
+          <li>Full support for <b>criteria_pattern</b> (e.g., (1 AND 2) OR 3).</li>
+          <li>Optional Admin mode to pick any group even if not matched.</li>
+          <li>Auto-provision a “field template” across target modules to standardize API names.</li>
+          <li>Add versioning in Creator for Groups_Added + change log.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="references" class="card">
+      <h2><span class="lang-ar">13) المراجع الرسمية</span><span class="lang-en">13) Official References</span></h2>
+
+      <div class="lang-ar">
+        هذه هي عناوين المراجع الرسمية التي تم الاعتماد عليها (Zoho Docs):
+        <ul>
+          <li><a href="https://www.zoho.com/crm/developer/docs/widgets/" target="_blank" rel="noreferrer">Zoho CRM Widgets Overview</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/widgets/usage.html" target="_blank" rel="noreferrer">Work with Widgets (Deployment)</a></li>
+          <li><a href="https://help.zwidgets.com/help/latest/ZOHO.CRM.FUNCTIONS.html" target="_blank" rel="noreferrer">ZOHO.CRM.FUNCTIONS.execute (JS SDK)</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/picklist-values.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Picklist Values</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/update-custom-fields.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Update Custom Fields (PATCH)</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/update-custom-layout.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Update Custom Layout (PATCH)</a></li>
+          <li><a href="https://www.zoho.com/creator/help/api/v2.1/get-records.html" target="_blank" rel="noreferrer">Zoho Creator API v2.1 – Get Records (Reports)</a></li>
+          <li><a href="https://www.zoho.com/creator/help/api/v2.1/add-records.html" target="_blank" rel="noreferrer">Zoho Creator API v2.1 – Add Records</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/COQL-Overview.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – COQL Overview</a></li>
+        </ul>
+      </div>
+
+      <div class="lang-en">
+        Official references used (Zoho docs):
+        <ul>
+          <li><a href="https://www.zoho.com/crm/developer/docs/widgets/" target="_blank" rel="noreferrer">Zoho CRM Widgets Overview</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/widgets/usage.html" target="_blank" rel="noreferrer">Work with Widgets (Deployment)</a></li>
+          <li><a href="https://help.zwidgets.com/help/latest/ZOHO.CRM.FUNCTIONS.html" target="_blank" rel="noreferrer">ZOHO.CRM.FUNCTIONS.execute (JS SDK)</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/picklist-values.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Picklist Values</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/update-custom-fields.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Update Custom Fields (PATCH)</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/update-custom-layout.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – Update Custom Layout (PATCH)</a></li>
+          <li><a href="https://www.zoho.com/creator/help/api/v2.1/get-records.html" target="_blank" rel="noreferrer">Zoho Creator API v2.1 – Get Records (Reports)</a></li>
+          <li><a href="https://www.zoho.com/creator/help/api/v2.1/add-records.html" target="_blank" rel="noreferrer">Zoho Creator API v2.1 – Add Records</a></li>
+          <li><a href="https://www.zoho.com/crm/developer/docs/api/v8/COQL-Overview.html" target="_blank" rel="noreferrer">Zoho CRM API v8 – COQL Overview</a></li>
+        </ul>
+      </div>
+
+      <div class="footer">
+        <span class="lang-ar">ملاحظة: الروابط تستخدم الدومينات الرسمية لـZoho، ويمكن تحديثها مع الوقت.</span>
+        <span class="lang-en">Note: Links point to official Zoho domains and may evolve over time.</span>
+      </div>
+    </section>
+
+    <section id="appendix" class="card">
+      <h2><span class="lang-ar">14) الملاحق والملفات</span><span class="lang-en">14) Appendices & Files</span></h2>
+
+      <div class="lang-ar">
+        الملفات المهمة داخل هذا الـWebsite (للتحميل/النسخ داخل GitHub):
+        <ul>
+          <li><a href="code/widget.html">code/widget.html</a></li>
+          <li><a href="code/widget_style.css">code/widget_style.css</a></li>
+          <li><a href="code/widget_logic.js">code/widget_logic.js</a></li>
+          <li><a href="code/crm_functions.deluge">code/crm_functions.deluge</a></li>
+          <li><a href="code/CRM_Schema_Hub.ds">code/CRM_Schema_Hub.ds</a></li>
+        </ul>
+
+        <div class="callout ok">
+          <div class="title">للنشر على GitHub Pages</div>
+          ارفع المجلد كما هو. ثم من GitHub:
+          <ol>
+            <li>Settings → Pages</li>
+            <li>Source: Deploy from a branch</li>
+            <li>Select branch + folder (root أو docs حسب إعدادك)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="lang-en">
+        Key files included in this website (ready for GitHub):
+        <ul>
+          <li><a href="code/widget.html">code/widget.html</a></li>
+          <li><a href="code/widget_style.css">code/widget_style.css</a></li>
+          <li><a href="code/widget_logic.js">code/widget_logic.js</a></li>
+          <li><a href="code/crm_functions.deluge">code/crm_functions.deluge</a></li>
+          <li><a href="code/CRM_Schema_Hub.ds">code/CRM_Schema_Hub.ds</a></li>
+        </ul>
+
+        <div class="callout ok">
+          <div class="title">Publish on GitHub Pages</div>
+          Upload this folder as-is. In GitHub:
+          <ol>
+            <li>Settings → Pages</li>
+            <li>Source: Deploy from a branch</li>
+            <li>Select branch + folder (root or /docs)</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span class="lang-ar">تم إنشاء هذا المستند ليكون مرجعًا تقنيًا دائمًا للعميل وفريق التنفيذ.</span>
+      <span class="lang-en">This document is designed as a long-term technical reference for the client and implementation team.</span>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  function setLang(lang){
+    lang = (lang === "en") ? "en" : "ar";
+    document.documentElement.setAttribute("data-lang", lang);
+    try{ localStorage.setItem("doc_lang", lang); }catch(e){}
+    // Buttons active state
+    document.querySelectorAll("[data-set-lang]").forEach(btn=>{
+      btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+    });
+    // Update <html lang>
+    document.documentElement.setAttribute("lang", lang === "ar" ? "ar" : "en");
+  }
+
+  function initLang(){
+    let lang = "en";
+    try{
+      const saved = localStorage.getItem("doc_lang");
+      if(saved) lang = saved;
+    }catch(e){}
+    // URL override: ?lang=en
+    const params = new URLSearchParams(location.search);
+    if(params.get("lang")) lang = params.get("lang");
+    setLang(lang);
+  }
+
+  function initTocSearch(){
+    const input = document.querySelector("#tocSearch");
+    if(!input) return;
+    const items = Array.from(document.querySelectorAll("nav.toc a"));
+    input.addEventListener("input", ()=>{
+      const q = input.value.trim().toLowerCase();
+      items.forEach(a=>{
+        const txt = (a.textContent || "").toLowerCase();
+        a.style.display = (!q || txt.includes(q)) ? "" : "none";
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", ()=>{
+    initLang();
+    initTocSearch();
+    document.querySelectorAll("[data-set-lang]").forEach(btn=>{
+      btn.addEventListener("click", ()=> setLang(btn.getAttribute("data-set-lang")));
+    });
+  });
+})();
+</script>
+</body>
+</html>
